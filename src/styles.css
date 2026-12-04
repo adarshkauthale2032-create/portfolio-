@@ -59,3 +59,10 @@ html[data-motion="off"] .bw-pending{opacity:1!important}
 @media(prefers-reduced-motion:reduce){.career-link i,.is-current .career-node,.career-live i{animation:none}.career-link i{display:none}}
 @media(min-width:1600px){.career-head-text h4{font-size:13px}.career-head-text p,.career-role-text span{font-size:12px}.career-role-text strong{font-size:13px}.career--detailed .career-role-text strong{font-size:17px}.career-role-body p{font-size:13px}}
 @media(max-width:600px){.career-head{grid-template-columns:24px 20px 1fr auto;gap:12px}.career-roles{padding-left:36px}.career-role-row,.career-role>button{gap:12px}.career--detailed .career-head-text h3{font-size:17px}.career--detailed .career-role-text strong{font-size:14px}.career-role-body p{margin-left:32px;padding-right:8px;font-size:12px}.career-head-text p,.career-role-text span{font-size:11px}}
+
+/* Hero: secondary "Download resume" button under "View my work" */
+.resume-link{display:flex;width:max-content;align-items:center;justify-content:space-between;gap:30px;margin-top:10px;padding:13px 19px;min-height:46px;border:1px solid #e32b3c99;color:var(--ink);font-size:12px;background:#0909098c;transition:background .25s,border-color .25s,color .25s}
+.resume-link:hover{background:#e32b3c1f;border-color:var(--red);color:#fff}
+.resume-link svg{color:var(--red)}
+@media(max-width:600px){.resume-link{grid-column:2;grid-row:5;width:auto;align-self:start;justify-content:center;gap:11px;padding:11px 12px;min-height:44px;font-size:10px;margin-top:8px}.hero-location{grid-row:6}}
+@media(max-width:370px){.resume-link{font-size:9px;padding:10px 8px;gap:8px}}

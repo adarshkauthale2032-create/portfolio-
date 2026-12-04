@@ -121,6 +121,7 @@ function Hero({ onProject }) {
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
       <p className="handwriting">Hello, I’m</p><h1 className="display">ADARSH<span>.</span></h1><p className="hero-role">SOFTWARE <br />DEVELOPER</p><p className="hero-description">Clean code. Scalable systems.<br />I turn ideas into fast, reliable products, from the first commit to production.</p>
       <Magnetic href="#portfolio" className="primary-link">View my work <ArrowDown size={17}/></Magnetic>
+      <a href={RESUME} download className="resume-link">Download resume <Download size={16}/></a>
       <span className="hero-location"><MapPin size={12} /> PUNE, INDIA</span>
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
