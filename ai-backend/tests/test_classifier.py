@@ -34,7 +34,6 @@ def test_portfolio_questions(question):
     "What is 10 multiplied by 10?",
     "Can you explain what Kubernetes is?",
     "What's 12 * 7",
-    "hello!",
 ])
 def test_general_questions(question):
     assert route(question) == Route.GENERAL
@@ -48,6 +47,19 @@ def test_general_questions(question):
 ])
 def test_mixed_questions(question):
     assert route(question) == Route.MIXED
+
+
+@pytest.mark.parametrize("question", [
+    "hello!", "Hi", "hi, how are you?", "Thanks a lot!", "who are you?", "What can you do?",
+    "How do you work?", "How were you built?", "how does your architecture build", "Which model are you using?",
+    "How does this chatbot work?", "Who made you?",
+])
+def test_small_talk_and_questions_about_the_assistant(question):
+    assert route(question) == Route.ASSISTANT
+
+
+def test_assistant_wording_with_owner_name_stays_portfolio():
+    assert route("How did Adarsh build this chatbot?") == Route.PORTFOLIO
 
 
 def test_polite_you_is_not_a_portfolio_reference():

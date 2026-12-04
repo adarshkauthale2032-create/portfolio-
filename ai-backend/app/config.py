@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     ollama_connect_timeout_seconds: float = 5.0
     ollama_read_timeout_seconds: float = 120.0
     ollama_keep_alive: str = "30m"
-    llm_temperature: float = 0.3
+    llm_temperature: float = 0.0
     llm_num_ctx: int = 4096
     llm_max_tokens: int = 700
 

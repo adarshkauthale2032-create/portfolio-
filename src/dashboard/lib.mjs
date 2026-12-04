@@ -73,7 +73,7 @@ export const COUNTRY = code => {
   try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code; } catch { return code; }
 };
 
-export const ROUTE_LABEL = { portfolio_rag: 'About Adarsh', general_knowledge: 'General', mixed: 'Mixed', unknown: 'Unknown' };
+export const ROUTE_LABEL = { portfolio_rag: 'About Adarsh', general_knowledge: 'Off-topic / general', mixed: 'Mixed', assistant: 'Small talk / about the bot', unknown: 'Unknown' };
 
 export function dayLabel(day, opts = { month: 'short', day: 'numeric' }) {
   const [y, m, d] = String(day).split('-').map(Number);
