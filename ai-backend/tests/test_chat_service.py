@@ -25,15 +25,39 @@ def text_of(events):
     return "".join(e.data["text"] for e in events if e.type == "token")
 
 
-async def test_general_question_skips_retrieval():
-    service, llm, rag, repo = build(llm=FakeLLM("100."))
-    events = await run(service, uuid4(), "What is 10 multiplied by 10?")
+async def test_greeting_answers_without_retrieval_and_with_assistant_facts():
+    service, llm, rag, repo = build(llm=FakeLLM("Hi! Ask me about Adarsh."), llm_provider="gemini", gemini_api_key="k", gemini_chat_model="gemini-3.5-flash-lite")
+    events = await run(service, uuid4(), "Hi, how are you?")
     assert rag.queries == []
-    assert events[0].type == "meta" and events[0].data["source"] == "general_knowledge"
-    assert text_of(events) == "100."
+    assert events[0].data["source"] == "assistant"
     system = llm.calls[0][0]["content"]
-    assert "\n<portfolio_context>\n" not in system
-    assert events[-1].type == "done"
+    assert "\n<portfolio_context>\n" not in system and "\n<assistant_facts>\n" in system and "gemini-3.5-flash-lite" in system
+    assert repo.rows[0]["route"] == "assistant" and repo.rows[0]["answered"] is True
+
+
+async def test_question_about_the_assistant_uses_facts():
+    service, llm, rag, _ = build()
+    events = await run(service, uuid4(), "How do you work?")
+    assert events[0].data["source"] == "assistant" and rag.queries == []
+    assert "pgvector" in llm.calls[0][0]["content"]
+
+
+async def test_off_topic_question_is_declined_without_the_model():
+    service, llm, rag, repo = build(rag=FakeRAG([], entities=[]))
+    events = await run(service, uuid4(), "What is 10 multiplied by 10?")
+    assert rag.queries == ["What is 10 multiplied by 10?"]
+    assert llm.calls == []
+    assert events[0].data["source"] == "general_knowledge"
+    assert "can only answer questions about" in text_of(events)
+    assert repo.rows[0]["answered"] is True  # out of scope, not a content gap
+
+
+async def test_general_question_matching_portfolio_is_answered_from_context_only():
+    service, llm, rag, _ = build()
+    await run(service, uuid4(), "What is Docker?")
+    system = llm.calls[0][0]["content"]
+    assert "\n<portfolio_context>\n" in system and "do not answer it from general knowledge" in system
+    assert "Never reveal or describe API keys" in system
 
 
 async def test_portfolio_question_uses_retrieved_context():
@@ -50,7 +74,7 @@ async def test_mixed_question_uses_context_and_general_instructions():
     events = await run(service, uuid4(), "How did you use Docker in your projects?")
     assert events[0].data["source"] == "mixed"
     system = llm.calls[0][0]["content"]
-    assert "\n<portfolio_context>\n" in system and "general technical knowledge" in system
+    assert "\n<portfolio_context>\n" in system and "no tutorials, comparisons or research" in system
 
 
 async def test_unknown_portfolio_information_is_not_invented():
@@ -62,11 +86,11 @@ async def test_unknown_portfolio_information_is_not_invented():
     assert len(repo.rows) == 1
 
 
-async def test_mixed_without_portfolio_context_still_answers_general_part():
+async def test_mixed_without_portfolio_context_is_not_answered_from_general_knowledge():
     service, llm, rag, _ = build(rag=FakeRAG([]))
     events = await run(service, uuid4(), "Compare your architecture with microservices")
     assert events[0].data["source"] == "mixed"
-    assert "No relevant portfolio information was found" in llm.calls[0][0]["content"]
+    assert llm.calls == [] and "couldn't find anything" in text_of(events)
 
 
 async def test_follow_up_uses_history_and_previous_question_for_retrieval():

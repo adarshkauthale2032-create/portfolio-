@@ -10,8 +10,15 @@
 .chat-launcher.is-open{background:#1b1717;box-shadow:0 10px 30px -12px #000,0 0 0 1px var(--line) inset}
 .chat-launcher-icon{display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .chat-launcher:not(.is-open):hover .chat-launcher-icon{transform:rotate(-8deg)}
-.chat-launcher:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid #e32b3c66;opacity:0;animation:chat-ring 3.2s ease-out 2s infinite}
-.chat-launcher.is-open:before{display:none}
+/* sonar ping: one thin ring that slowly travels out and fades, then a pause */
+.chat-waves{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:-1}
+.chat-waves i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #e32b3c;opacity:0;animation:chat-sonar 3.2s cubic-bezier(.25,.6,.4,1) infinite}
+@keyframes chat-sonar{0%{transform:scale(1);opacity:.8}60%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+/* the robot tilts and waves hello every few seconds, its antenna light blinks */
+.chat-launcher:not(.is-open) .bot-face{transform-origin:50% 85%;animation:bot-hello 4.5s ease-in-out infinite}
+@keyframes bot-hello{0%,58%,100%{transform:rotate(0) translateY(0)}64%{transform:rotate(-14deg) translateY(-1px)}70%{transform:rotate(11deg) translateY(-1px)}76%{transform:rotate(-9deg)}82%{transform:rotate(6deg)}88%{transform:rotate(0)}}
+.chat-launcher .bot-face .bf-tip{animation:bot-antenna 1.6s ease-in-out infinite}
+@keyframes bot-antenna{50%{opacity:.35}}
 
 .chat-unread{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--red);box-shadow:0 0 0 2px var(--bg)}
 .chat-unread:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #fff;animation:chat-ping 1.6s cubic-bezier(0,0,.2,1) infinite}
@@ -225,7 +232,8 @@
 @keyframes m-bar{from{transform:scaleY(.15)}to{transform:scaleY(calc(.25 + var(--level) * .85))}}
 
 @media (prefers-reduced-motion:reduce){
-  .mascot *,.chat-launcher:before,.chat-unread:after{animation:none!important}
+  .mascot *,.chat-waves i,.chat-launcher,.chat-launcher .bot-face,.chat-launcher .bot-face *,.chat-unread:after{animation:none!important}
+  .chat-waves{display:none}
 }
 
 /* ---------- responsive ---------- */

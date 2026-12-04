@@ -3,45 +3,145 @@
   "role": "Software Developer",
   "focus": "Full-Stack",
   "location": "Pune, India",
-  "yearsOfExperience": "3+",
+  "yearsOfExperience": "2.5+",
   "availability": "Open to new opportunities",
-  "summary": "I’m Adarsh, a software developer based in Pune with 3+ years of experience building web applications end to end, from database schemas and APIs to fast, polished interfaces.",
+  "summary": "I’m Adarsh, a software developer based in Pune with 2.5+ years of experience building web applications end to end, from database schemas and APIs to fast, polished interfaces, and AI features with retrieval-augmented generation.",
   "tagline": "Clean code. Scalable systems. Every commit has a purpose.",
-  "stats": { "projectsShipped": "20+", "awardsWon": "6+" },
+  "stats": {
+    "projectsShipped": "20+",
+    "awardsWon": "6+"
+  },
   "education": [
-    { "title": "B.E. Computer Engineering", "period": "2019 – 2023", "detail": "Savitribai Phule Pune University." },
-    { "title": "Austere Systems LTD Graduate Program", "period": "2024", "detail": "3-month software engineering traineeship." }
+    {
+      "title": "MCA – Master of Computer Applications",
+      "period": "2023 – 2025",
+      "detail": "Savitribai Phule Pune University."
+    },
+    {
+      "title": "BCA – Bachelor of Computer Applications",
+      "period": "2020 – 2023",
+      "detail": "Savitribai Phule Pune University."
+    }
   ],
-  "skills": ["JavaScript & TypeScript", "React & Next.js", "Node.js & Express", "REST & GraphQL APIs", "SQL & NoSQL", "Docker & AWS", "System Design", "Testing & CI/CD"],
-  "tools": [["git", "Git"], ["github", "GitHub"], ["docker", "Docker"], ["postman", "Postman"], ["figma", "Figma"], ["jira", "Jira"]],
-  "experiences": [
-    { "date": "JAN 2026 · PRESENT", "title": "Software Developer", "company": "Heaptrace Technology", "place": "Heaptrace Technology · Full-time · 10 months", "text": "Building and maintaining customer-facing web applications end to end: React interfaces, Node.js services and PostgreSQL data models. Owning features from design review through code review, testing and production rollout." },
-    { "date": "NOV 2024 – DEC 2025", "title": "Software Engineer", "company": "Austere Systems LTD", "place": "Austere Systems LTD · Full-time · 14 months", "text": "Delivered features across the product’s frontend and REST APIs, improved page load and query performance, wrote unit and integration tests, and joined the on-call rotation for production support." },
-    { "date": "MAY 2024 – OCT 2024", "title": "Software Engineer Trainee", "company": "Austere Systems LTD", "place": "Austere Systems LTD · Trainee · 4 months", "text": "Completed the graduate engineering program: shipped production tickets with code review, learned the team’s CI/CD workflow, and built internal tools with React and Express." },
-    { "date": "NOV 2023 – APR 2024", "title": "Software Developer Intern", "company": "Austere Systems LTD", "place": "Austere Systems LTD · Internship · 3 months", "text": "Fixed bugs and built small features under mentorship, wrote API endpoints and tests, and got comfortable with Git, agile ceremonies and working in a large codebase." }
+  "skills": [
+    "JavaScript & TypeScript",
+    "React",
+    "Node.js & Express",
+    "Python",
+    "REST & GraphQL APIs",
+    "PostgreSQL & MySQL",
+    "Supabase & pgvector",
+    "Valkey & Redis",
+    "LangChain & LangGraph",
+    "Amazon Bedrock",
+    "Docker & AWS",
+    "System Design",
+    "Testing & CI/CD"
   ],
-  "careerSteps": [
-    ["01", "Intern · Austere Systems LTD", "3 months. Learned the codebase, fixed bugs and shipped my first features under mentorship."],
-    ["02", "Trainee · Austere Systems LTD", "4 months. Graduate program: production tickets, code reviews, testing and CI/CD."],
-    ["03", "Software Developer · Austere Systems LTD", "20 months full-time. Owned features across frontend and APIs. 2.2 years at Austere Systems LTD in total."],
-    ["04", "Software Developer · Heaptrace Technology", "10 months and counting. Building full-stack products end to end."]
+  "tools": [
+    [
+      "git",
+      "Git"
+    ],
+    [
+      "github",
+      "GitHub"
+    ],
+    [
+      "docker",
+      "Docker"
+    ],
+    [
+      "postman",
+      "Postman"
+    ],
+    [
+      "figma",
+      "Figma"
+    ],
+    [
+      "jira",
+      "Jira"
+    ]
+  ],
+  "career": [
+    {
+      "company": "Austere Systems LTD",
+      "roles": [
+        {
+          "title": "Software Developer Intern",
+          "type": "Internship",
+          "start": "2024-05",
+          "end": "2024-08",
+          "text": "Fixed bugs and built small features under mentorship, wrote API endpoints and tests, and got comfortable with Git, code reviews and agile ceremonies in a large codebase."
+        },
+        {
+          "title": "Software Developer Trainee",
+          "type": "Trainee",
+          "start": "2024-08",
+          "end": "2024-12",
+          "text": "Graduate engineering programme: shipped production tickets through code review, learned the team’s CI/CD workflow and built internal tools with React and Express."
+        },
+        {
+          "title": "Software Developer",
+          "type": "Full-time",
+          "start": "2024-12",
+          "end": "2026-07",
+          "text": "Delivered features across the product’s frontend and REST APIs, improved page load and query performance, wrote unit and integration tests, and supported production releases."
+        }
+      ]
+    },
+    {
+      "company": "Heaptrace Technology Pvt. Ltd.",
+      "roles": [
+        {
+          "title": "Software Developer",
+          "type": "Full-time",
+          "start": "2026-09",
+          "end": null,
+          "text": "Building and maintaining customer-facing web applications end to end: React interfaces, Node.js services and PostgreSQL data models. Owning features from design review through code review, testing and production rollout."
+        }
+      ]
+    }
   ],
   "awards": [
-    { "year": "2026", "title": "Star Performer of the Quarter", "event": "Heaptrace Technology" },
-    { "year": "2025", "title": "Spot Award, Production Excellence", "event": "Austere Systems LTD" },
-    { "year": "2025", "title": "Internal Hackathon Winner", "event": "Austere Systems LTD" },
-    { "year": "2024", "title": "Best Trainee of the Batch", "event": "Austere Systems LTD Graduate Program" },
-    { "year": "2023", "title": "Smart India Hackathon Finalist", "event": "Government of India" },
-    { "year": "2022", "title": "Best Final-Year Project", "event": "Department of Computer Engineering" }
+    {
+      "year": "2026",
+      "title": "Star Performer of the Quarter",
+      "event": "Heaptrace Technology"
+    },
+    {
+      "year": "2025",
+      "title": "Spot Award, Production Excellence",
+      "event": "Austere Systems LTD"
+    },
+    {
+      "year": "2025",
+      "title": "Internal Hackathon Winner",
+      "event": "Austere Systems LTD"
+    },
+    {
+      "year": "2024",
+      "title": "Best Trainee of the Batch",
+      "event": "Austere Systems LTD Graduate Program"
+    },
+    {
+      "year": "2023",
+      "title": "Smart India Hackathon Finalist",
+      "event": "Government of India"
+    },
+    {
+      "year": "2022",
+      "title": "Best Final-Year Project",
+      "event": "Department of Computer Engineering"
+    }
   ],
   "contact": {
     "email": "adarshkauthale2032@gmail.com",
     "phone": "+91 738-5282-434",
     "whatsapp": "https://wa.me/917385282434",
-    "instagram": "@adarsh_0777",
-    "instagramUrl": "https://www.instagram.com/adarsh_0777/",
-    "linkedin": "Adarsh",
-    "naukri": "Adarsh",
+    "linkedin": "https://www.linkedin.com/in/adarsh-kauthale-494533270",
+    "naukri": "",
     "basedIn": "Pune, India",
     "resume": "./Asset/cv/Adarsh_Resume.pdf",
     "contactForm": "The contact section's project brief form opens a pre-filled WhatsApp message."

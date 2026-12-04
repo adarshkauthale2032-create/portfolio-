@@ -13,7 +13,7 @@ import { VoiceState, initialVoiceState, mascotMode, voiceErrorMessage, voiceRedu
 
 const WELCOME = "Hey! I'm Adarsh's chatbot. You can ask me about his experience, projects, technical skills, architecture, or anything else. You can also talk to me using your voice!";
 const SUGGESTIONS = ['Tell me about yourself.', 'What technologies do you work with?', 'Explain your best project.', 'What is your experience with AI and RAG?', 'How can I contact you?'];
-const SOURCE_LABELS = { portfolio_rag: 'From the portfolio', general_knowledge: 'General knowledge', mixed: 'Portfolio + general knowledge' };
+const SOURCE_LABELS = { portfolio_rag: 'From the portfolio', general_knowledge: '', mixed: 'From the portfolio', assistant: 'About this assistant' };
 const STORE_KEY = 'ak-chat-session';
 const PREFS_KEY = 'ak-chat-prefs-v2';
 const MAX_INPUT = 1000;

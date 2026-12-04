@@ -10,3 +10,59 @@
 html[data-motion="off"] .bw-pending{opacity:1!important}
 /* The portrait photo is wider than the original cut-out; keep it clear of the stats column on phones. */
 @media (max-width:600px){.hero-portrait{left:0;width:calc(100% - 100px)}}
+
+/* Career timeline (About panel + Experience): one number per company, one dot per role, live links between companies */
+.career{position:relative}
+.career-list,.career-roles{list-style:none;margin:0;padding:0}
+.career-rail{position:absolute;width:1px;transform:translateX(-50%);background:#332326;pointer-events:none;z-index:0}
+.career-rail-fill{position:absolute;inset:0;background:var(--red);transform-origin:top;opacity:.55}
+.career-link{position:absolute;left:0;width:1px;overflow:visible}
+.career-link i{position:absolute;left:50%;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff3f4;box-shadow:0 0 0 2px rgba(255,90,104,.55),0 0 10px 3px rgba(255,90,104,.9),0 0 26px 8px rgba(227,43,60,.45);animation:career-pulse 2.6s cubic-bezier(.45,0,.55,1) infinite}
+.career-link i:before{content:"";position:absolute;left:50%;bottom:50%;width:3px;height:72px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(to top,rgba(255,120,132,.95),rgba(227,43,60,.45) 45%,rgba(227,43,60,0));filter:blur(.6px)}
+.career-link i:after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,90,104,.35),rgba(255,90,104,0) 70%);animation:career-glow .9s ease-in-out infinite alternate}
+@keyframes career-glow{from{opacity:.55;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+@keyframes career-pulse{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.career-company{position:relative;z-index:1;padding-bottom:26px}
+.career-company:last-child{padding-bottom:0}
+.career-head{display:grid;grid-template-columns:28px 20px 1fr auto;gap:14px;align-items:start}
+.career-num{color:var(--red);font-size:20px;line-height:1.3}
+.career-node{width:16px;height:16px;margin:5px 0 0 2px;border:1px solid var(--red);border-radius:50%;background:var(--bg);position:relative}
+.career-node:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--red)}
+.is-current .career-node{box-shadow:0 0 0 0 rgba(227,43,60,.6);animation:career-live 2s ease-out infinite}
+@keyframes career-live{0%{box-shadow:0 0 0 0 rgba(227,43,60,.6)}100%{box-shadow:0 0 0 12px rgba(227,43,60,0)}}
+.career-head-text h3,.career-head-text h4{font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+.career-head-text p{font-size:10px;color:var(--muted);line-height:1.6;margin-top:2px}
+.career-live{display:inline-flex;align-items:center;gap:6px;font-size:8px;letter-spacing:.14em;color:var(--red);border:1px solid rgba(227,43,60,.45);padding:4px 7px;margin-top:3px}
+.career-live i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:career-blink 1.4s ease-in-out infinite}
+@keyframes career-blink{50%{opacity:.25}}
+.career-roles{padding:12px 0 0 42px;display:grid;gap:12px}
+.career-role-row,.career-role>button{display:grid;grid-template-columns:20px 1fr auto;gap:14px;align-items:start;width:100%;text-align:left;color:inherit}
+.career-dot{width:8px;height:8px;margin:5px 0 0 6px;border-radius:50%;background:var(--bg);border:1.5px solid #8f3a43;position:relative;z-index:1}
+.career-role-text{display:grid;gap:2px}
+.career-role-text strong{font-size:11px;font-weight:600;line-height:1.5}
+.career-role-text span{font-size:9.5px;color:var(--muted);line-height:1.5}
+.career-role:last-child .career-dot,.career-role.is-open .career-dot{border-color:var(--red);background:var(--red)}
+/* Experience section: larger, expandable roles */
+.career--detailed .career-company{padding-bottom:40px}
+.career--detailed .career-num{font-size:28px;line-height:1.1}
+.career--detailed .career-head-text h3{font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1.35}
+.career--detailed .career-head-text p{font-size:10.5px}
+.career--detailed .career-roles{gap:0;padding-top:14px}
+.career--detailed .career-role{border-top:1px solid var(--line)}
+.career--detailed .career-role:last-child{border-bottom:1px solid var(--line)}
+.career--detailed .career-role>button{padding:15px 0;align-items:center;min-height:64px;cursor:pointer}
+.career--detailed .career-role>button .career-dot{margin-top:0}
+.career--detailed .career-role-text strong{font-size:15px;font-weight:500;letter-spacing:-.02em}
+.career--detailed .career-role-text span{font-size:10px}
+.career-role-body{overflow:hidden}
+.career-role-body p{margin-left:34px;padding:0 30px 18px 0;font-size:11px;color:var(--muted);line-height:1.75;max-width:560px}
+@media(prefers-reduced-motion:reduce){.career-link i,.is-current .career-node,.career-live i{animation:none}.career-link i{display:none}}
+@media(min-width:1600px){.career-head-text h4{font-size:13px}.career-head-text p,.career-role-text span{font-size:12px}.career-role-text strong{font-size:13px}.career--detailed .career-role-text strong{font-size:17px}.career-role-body p{font-size:13px}}
+@media(max-width:600px){.career-head{grid-template-columns:24px 20px 1fr auto;gap:12px}.career-roles{padding-left:36px}.career-role-row,.career-role>button{gap:12px}.career--detailed .career-head-text h3{font-size:17px}.career--detailed .career-role-text strong{font-size:14px}.career-role-body p{margin-left:32px;padding-right:8px;font-size:12px}.career-head-text p,.career-role-text span{font-size:11px}}
+
+/* Hero: secondary "Download resume" button under "View my work" */
+.resume-link{display:flex;width:max-content;align-items:center;justify-content:space-between;gap:30px;margin-top:10px;padding:13px 19px;min-height:46px;border:1px solid #e32b3c99;color:var(--ink);font-size:12px;background:#0909098c;transition:background .25s,border-color .25s,color .25s}
+.resume-link:hover{background:#e32b3c1f;border-color:var(--red);color:#fff}
+.resume-link svg{color:var(--red)}
+@media(max-width:600px){.resume-link{grid-column:2;grid-row:5;width:auto;align-self:start;justify-content:center;gap:11px;padding:11px 12px;min-height:44px;font-size:10px;margin-top:8px}.hero-location{grid-row:6}}
+@media(max-width:370px){.resume-link{font-size:9px;padding:10px 8px;gap:8px}}

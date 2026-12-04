@@ -3,9 +3,36 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/feed-data", "destination": "/dashboard#knowledge", "permanent": true }
+    {
+      "source": "/feed-data",
+      "destination": "/dashboard#knowledge",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/dashboard(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    {
+      "source": "/dashboard(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://adarsh-portfolio-api-eu.onrender.com/api/:path*"
+    }
   ]
 }

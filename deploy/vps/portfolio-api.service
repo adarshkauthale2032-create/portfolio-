@@ -1,0 +1,22 @@
+[Unit]
+Description=Portfolio AI assistant API (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=portfolio
+Group=portfolio
+WorkingDirectory=/opt/portfolio/ai-backend
+ExecStart=/opt/portfolio/ai-backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 1
+Restart=always
+RestartSec=3
+# Hardening: the service can only write its uploads folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/portfolio/ai-backend/knowledge/uploads
+MemoryMax=1200M
+
+[Install]
+WantedBy=multi-user.target

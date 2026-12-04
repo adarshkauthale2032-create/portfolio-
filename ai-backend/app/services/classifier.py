@@ -1,4 +1,4 @@
-"""Query classification: portfolio / general / mixed.
+"""Query classification: assistant (small talk / about the bot) / portfolio / general / mixed.
 
 Rule-based on purpose: it is instant on CPU-only hosts, deterministic and testable,
 and it means general questions never pay for a retrieval round trip. Portfolio
@@ -17,6 +17,7 @@ class Route(str, Enum):
     PORTFOLIO = "portfolio_rag"
     GENERAL = "general_knowledge"
     MIXED = "mixed"
+    ASSISTANT = "assistant"  # greetings, small talk and questions about this chat assistant itself
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,30 @@ class Classification:
 
     @property
     def needs_retrieval(self) -> bool:
-        return self.route in (Route.PORTFOLIO, Route.MIXED)
+        # General questions are looked up too: the assistant only answers what the portfolio covers.
+        return self.route != Route.ASSISTANT
 
+
+# Greetings and small talk: the whole message is just this (no retrieval needed).
+_SMALL_TALK = re.compile(
+    r"^\s*((hi|hello|hey|hiya|heya|yo|howdy|greetings|namaste|hola|good (morning|afternoon|evening|day|night))( there| again| everyone| all)?|"
+    r"how are (you|u)( doing| today)?|how('s| is) it going|how do you do|what'?s up|sup|wass?up|"
+    r"(thanks?|thank (you|u)|thx|ty)( so much| a lot| very much)?|bye|goodbye|see (you|ya)|ok(ay)?|cool|nice|great|awesome|perfect|got it|"
+    r"who are (you|u)|what are (you|u)|what('s| is) your name|what can (you|u) do( for me)?|how can (you|u) help( me)?|are (you|u) (a |an )?(bot|robot|ai|human|real( person)?)"
+    r")(\s*[,!.?]+\s*(hi|hello|hey|thanks?|how are (you|u)( doing| today)?|who are (you|u))?)*[\s!.?,:)]*$",
+    re.I,
+)
+# Questions about how this chat assistant works ("you" = the bot, not the portfolio owner).
+_ABOUT_ASSISTANT = re.compile(
+    r"\bhow (do|did|does|can) (you|u) (work|function|answer|respond|reply|know|learn|find|get|remember|understand|hear|speak|talk)\b|"
+    r"\bhow (are|were|was) (you|u) (built|made|created|designed|developed|trained|programmed|coded|implemented|set up|working|hosted|deployed)\b|"
+    r"\b(who|what) (built|made|created|designed|developed|trained|programmed|powers|runs) (you|u)\b|"
+    r"\b(what|which) (ai |llm |language |large language )?models? (are|do|is) (you|u|powering you)\b|\bare (you|u) (using|powered by|based on|running on|built (on|with)|chatgpt|gpt|gemini|claude)\b|"
+    r"\b(this|the) (chat ?bot|assistant|bot|ai assistant|chat assistant)\b|\bwhat is (your|ur) (architecture|model|llm)\b|"
+    r"\b(your|ur) (own )?(architecture|internals?|pipeline|llm|ai model|language model)\b.*\b(you|u|bot|assistant|chat|work|built|build)\b|"
+    r"\bhow (does|is) (your|ur) (architecture|pipeline)\b",
+    re.I,
+)
 
 # Polite request wrappers whose "you" means the assistant, not the portfolio owner.
 _REQUEST_WRAPPERS = re.compile(r"\b(can|could|would|will|do|did)\s+you\s+(please\s+)?(tell|explain|describe|help|show|give|share|list|define|calculate|summari[sz]e|compare|walk)\b|\bthank(s| you)\b", re.I)
@@ -67,6 +90,10 @@ def _contains_entity(text: str, entities: Iterable[str]) -> bool:
 
 def classify(message: str, *, entities: Iterable[str] = (), owner_name: str = "", previous_route: Route | None = None) -> Classification:
     text = message.strip()
+    if _SMALL_TALK.match(text):
+        return Classification(Route.ASSISTANT, "small talk")
+    if _ABOUT_ASSISTANT.search(text) and not (owner_name and re.search(r"\b" + re.escape(owner_name) + r"\b", text, re.I)) and not _contains_entity(text, entities):
+        return Classification(Route.ASSISTANT, "about the assistant")
     unwrapped = _REQUEST_WRAPPERS.sub(" ", text)
 
     portfolio_reasons = []

@@ -1,0 +1,13 @@
+# Automatic HTTPS (Let's Encrypt). Only /api/* is served; everything else is 404.
+__DOMAIN__ {
+	encode gzip
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8010 {
+			# Stream chat answers (SSE) immediately instead of buffering.
+			flush_interval -1
+		}
+	}
+	handle {
+		respond 404
+	}
+}

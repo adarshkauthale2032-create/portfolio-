@@ -85,12 +85,7 @@ async def health(container: Container = Depends(get_container)):
     if _health_cache["body"] and time.monotonic() - _health_cache["at"] < 10:
         return _health_cache["body"]
     s = container.settings
-    llm = {"ok": False, "chat_model_ready": False, "embedding_model_ready": False}
-    try:
-        models = await container.ollama.list_models()
-        llm.update(ok=True, chat_model_ready=s.ollama_chat_model in models, embedding_model_ready=s.embedding_model in models)
-    except AppError:
-        pass
+    llm = await container.model_status()
     database = {"ok": False}
     knowledge_base = {"documents": 0, "embedding_model_match": None}
     if container.repository:

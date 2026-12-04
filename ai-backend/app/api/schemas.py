@@ -34,7 +34,7 @@ class ChatRequest(BaseModel):
         return value
 
 
-Source = Literal["portfolio_rag", "general_knowledge", "mixed"]
+Source = Literal["portfolio_rag", "general_knowledge", "mixed", "assistant"]
 
 
 class ChatResponse(BaseModel):

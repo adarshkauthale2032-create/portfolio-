@@ -29,6 +29,8 @@ def create_app(settings: Settings | None = None, container: Container | None = N
         app.state.container = container or build_container(settings)
         if not settings.supabase_configured:
             log.warning("Supabase is not configured: chat history and RAG are disabled")
+        elif settings.ingest_on_startup:
+            app.state.container.knowledge_admin.start_ingest()
         yield
         await app.state.container.aclose()
 

@@ -20,7 +20,7 @@ from app.errors import AppError, EmbeddingError, DatabaseError
 from app.services.classifier import Route, classify
 from app.services.conversation import ConversationService
 from app.services.llm import ChatModel
-from app.services.prompts import build_messages, not_found_answer
+from app.services.prompts import assistant_facts, build_messages, not_found_answer, out_of_scope_answer
 from app.services.rag import RAGService, format_context
 
 log = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ _NO_ANSWER = re.compile(
 
 
 def looks_unanswered(route: "Route", answer: str) -> bool:
-    return route != Route.GENERAL and bool(_NO_ANSWER.search(answer[:400]))
+    return route in (Route.PORTFOLIO, Route.MIXED) and bool(_NO_ANSWER.search(answer[:400]))
 
 
 @dataclass
@@ -89,26 +89,28 @@ class ChatService:
                 result = await self.rag.retrieve(query)
             except (EmbeddingError, DatabaseError) as exc:
                 log.error("chat.retrieval_failed %s", exc)
-                if route == Route.PORTFOLIO:
+                if route != Route.GENERAL:
                     yield ChatEvent("error", {"code": exc.code, "message": exc.public_message})
                     return
-                result = None  # mixed: still answer the general part
+                result = None  # general: nothing to look up, so it is declined below
             if result and result.found:
                 context = format_context(result.matches, s.rag_max_context_chars)
                 sources = [{k: m.metadata.get(k) for k in ("category", "title", "section") if m.metadata.get(k)} for m in result.matches]
-            elif route == Route.PORTFOLIO:
-                answer = not_found_answer(owner)
+            elif route in (Route.PORTFOLIO, Route.MIXED, Route.GENERAL):
+                # Nothing in the portfolio matches: answer without the model, so it can't drift off-topic.
+                answer = out_of_scope_answer(owner) if route == Route.GENERAL else not_found_answer(owner)
                 self._last_route[conversation_id] = route
                 yield ChatEvent("meta", {"conversation_id": str(conversation_id), "source": route.value, "sources": []})
                 yield ChatEvent("token", {"text": answer})
-                persisted = await self.conversations.save(conversation_id, message, answer, meta={**meta, "route": route.value, "answered": False})
+                persisted = await self.conversations.save(conversation_id, message, answer, meta={**meta, "route": route.value, "answered": route == Route.GENERAL})
                 yield ChatEvent("done", {"source": route.value, "persisted": persisted})
                 return
 
         self._last_route[conversation_id] = route
         yield ChatEvent("meta", {"conversation_id": str(conversation_id), "source": route.value, "sources": sources})
 
-        messages = build_messages(assistant_name=s.assistant_name, owner=owner, route=route, question=message, history=history, context=context, answer_max_chars=s.context_answer_max_chars)
+        messages = build_messages(assistant_name=s.assistant_name, owner=owner, route=route, question=message, history=history, context=context, answer_max_chars=s.context_answer_max_chars,
+                                  facts=assistant_facts(owner=owner, chat_model=s.chat_model_name, llm_provider=s.llm_provider, embedding_model=s.embedding_model))
         parts: list[str] = []
         completed = False
         try:

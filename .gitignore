@@ -13,3 +13,8 @@ ai-backend/knowledge/uploads/*
 !ai-backend/knowledge/uploads/HOW-TO-UPLOAD.example
 .vercel
 .env*
+
+# Local secret notes (never commit)
+API.txt
+!.env.example
+!ai-backend/.env.example
