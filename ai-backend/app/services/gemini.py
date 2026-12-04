@@ -22,6 +22,7 @@ from app.errors import EmbeddingError, LLMModelNotFoundError, LLMTimeoutError, L
 log = logging.getLogger(__name__)
 
 BUSY_MESSAGE = "The AI is very busy right now. Please try again in a minute."
+RETRYABLE = {429, 500, 503}
 
 
 def _timeout(settings: Settings) -> httpx.Timeout:
@@ -46,7 +47,7 @@ def _raise_for_status(response: httpx.Response, what: str) -> None:
     detail = f"Gemini {what} -> {response.status_code}: {_error_text(response)}"
     if response.status_code == 404:
         raise LLMModelNotFoundError(detail)
-    if response.status_code == 429:
+    if response.status_code in (429, 503):
         raise LLMUnavailableError(detail, public_message=BUSY_MESSAGE)
     if response.status_code in (400, 401, 403) and "key" in detail.lower():
         raise LLMUnavailableError(detail)  # invalid / restricted API key: configuration problem, logged only
@@ -115,31 +116,41 @@ class GeminiChatModel:
         self._client = client._client
         self.settings = client.settings
         self.model = client.settings.gemini_chat_model
+        self.retries = 2
+        self.retry_delay = 1.5
 
     async def stream_chat(self, messages: list[dict[str, str]]) -> AsyncIterator[str]:
         body = to_gemini_request(messages, self.settings)
         path = f"/{_model_path(self.model)}:streamGenerateContent"
         try:
-            async with self._client.stream("POST", path, params={"alt": "sse"}, json=body) as response:
-                if response.status_code >= 400:
-                    await response.aread()
-                    _raise_for_status(response, f"chat ({self.model})")
-                async for line in response.aiter_lines():
-                    if not line.startswith("data:"):
+            for attempt in range(self.retries + 1):
+                async with self._client.stream("POST", path, params={"alt": "sse"}, json=body) as response:
+                    if response.status_code in RETRYABLE and attempt < self.retries:
+                        # Overloaded / rate limited before any text was sent: wait briefly and retry.
+                        await response.aread()
+                        log.warning("gemini.retry status=%s attempt=%s", response.status_code, attempt + 1)
+                        await asyncio.sleep(self.retry_delay * (attempt + 1))
                         continue
-                    payload = line[5:].strip()
-                    if not payload:
-                        continue
-                    data = json.loads(payload)
-                    if data.get("error"):
-                        raise LLMUnavailableError(f"Gemini stream error: {data['error']}")
-                    for candidate in data.get("candidates", [])[:1]:
-                        for part in (candidate.get("content") or {}).get("parts", []):
-                            if part.get("text") and not part.get("thought"):
-                                yield part["text"]
-                        reason = candidate.get("finishReason")
-                        if reason and reason not in ("STOP", "MAX_TOKENS"):
-                            log.warning("gemini.finish_reason %s", reason)
+                    if response.status_code >= 400:
+                        await response.aread()
+                        _raise_for_status(response, f"chat ({self.model})")
+                    async for line in response.aiter_lines():
+                        if not line.startswith("data:"):
+                            continue
+                        payload = line[5:].strip()
+                        if not payload:
+                            continue
+                        data = json.loads(payload)
+                        if data.get("error"):
+                            raise LLMUnavailableError(f"Gemini stream error: {data['error']}")
+                        for candidate in data.get("candidates", [])[:1]:
+                            for part in (candidate.get("content") or {}).get("parts", []):
+                                if part.get("text") and not part.get("thought"):
+                                    yield part["text"]
+                            reason = candidate.get("finishReason")
+                            if reason and reason not in ("STOP", "MAX_TOKENS"):
+                                log.warning("gemini.finish_reason %s", reason)
+                    return
         except httpx.TimeoutException as exc:
             raise LLMTimeoutError(f"Gemini timed out: {exc!r}") from exc
         except httpx.HTTPError as exc:

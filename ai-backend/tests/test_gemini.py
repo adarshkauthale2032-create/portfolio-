@@ -67,14 +67,29 @@ async def test_chat_streams_text_and_sends_key_in_header_only():
     assert seen["key"] == KEY and KEY not in seen["url"]
 
 
-@pytest.mark.parametrize("status,error", [(404, LLMModelNotFoundError), (429, LLMUnavailableError), (400, LLMUnavailableError)])
+@pytest.mark.parametrize("status,error", [(404, LLMModelNotFoundError), (429, LLMUnavailableError), (503, LLMUnavailableError), (400, LLMUnavailableError)])
 async def test_chat_errors_are_typed(status, error):
     model = chat_model(lambda req: httpx.Response(status, json={"error": {"status": "X", "message": "API key not valid" if status == 400 else "nope"}}))
+    model.retry_delay = 0
     with pytest.raises(error) as info:
         await collect(model)
-    if status == 429:
+    if status in (429, 503):
         assert "busy" in info.value.public_message
     assert KEY not in info.value.public_message
+
+
+async def test_chat_retries_when_overloaded_then_streams():
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        if len(calls) < 3:
+            return httpx.Response(503, json={"error": {"status": "UNAVAILABLE", "message": "high demand"}})
+        return httpx.Response(200, text=sse({"candidates": [{"content": {"parts": [{"text": "ok"}]}, "finishReason": "STOP"}]}))
+
+    model = chat_model(handler)
+    model.retry_delay = 0
+    assert await collect(model) == ["ok"] and len(calls) == 3
 
 
 async def test_chat_connection_error():
