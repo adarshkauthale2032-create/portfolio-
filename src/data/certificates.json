@@ -1,22 +1,8 @@
 [
   {
-    "title": "AWS Certified Cloud Practitioner",
-    "year": "2025",
-    "image": "./Asset/img/certs/aws-cloud-practitioner.svg"
-  },
-  {
-    "title": "Meta Front-End Developer",
+    "title": "Java Backend Development Course",
     "year": "2024",
-    "image": "./Asset/img/certs/meta-frontend.svg"
-  },
-  {
-    "title": "MongoDB Associate Developer",
-    "year": "2024",
-    "image": "./Asset/img/certs/mongodb-associate.svg"
-  },
-  {
-    "title": "Star Performer of the Quarter",
-    "year": "2026",
-    "image": "./Asset/img/certs/star-performer.svg"
+    "period": "Jun 2023 – Apr 2024",
+    "image": "./Asset/img/certs/java-backend-development.svg"
   }
 ]

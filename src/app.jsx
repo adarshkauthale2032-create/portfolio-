@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent, useAnimationFrame, useInView } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Instagram, Linkedin, Briefcase, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Linkedin, Briefcase, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import archive from './data/projects.json';
 import brands from './data/brands.json';
 import certificates from './data/certificates.json';
@@ -19,7 +19,21 @@ const WHATSAPP = 'https://wa.me/917385282434';
 const categories = ['All', 'Full-Stack', 'Frontend', 'Backend', 'Mobile', 'DevOps', 'Open Source'];
 const typeLabels = { 'Full-Stack': 'WEB APP', Frontend: 'FRONTEND', Backend: 'API / BACKEND', Mobile: 'MOBILE APP', DevOps: 'DEVOPS', 'Open Source': 'OPEN SOURCE' };
 const featured = archive.filter(p => p.featured);
-const { experiences, awards, careerSteps, skills, tools, education } = profile;
+const { career, awards, skills, tools, education, contact } = profile;
+
+// Career dates live in profile.json as "YYYY-MM" (end: null = current role); durations are worked out live.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const parseMonth = value => { const [y, m] = value.split('-').map(Number); return { y, m }; };
+const thisMonth = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
+const monthsBetween = (start, end) => { const a = parseMonth(start), b = end ? parseMonth(end) : thisMonth(); return Math.max(1, (b.y - a.y) * 12 + (b.m - a.m) + 1); };
+const monthLabel = value => { if (!value) return 'Present'; const { y, m } = parseMonth(value); return `${MONTHS[m - 1]} ${y}`; };
+const durationLabel = months => { const y = Math.floor(months / 12), m = months % 12; return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+const companies = career.map((c, i) => {
+  const start = c.roles[0].start, end = c.roles[c.roles.length - 1].end;
+  return { ...c, num: String(i + 1).padStart(2, '0'), start, end, current: !end, months: monthsBetween(start, end) };
+});
+const YEARS = String(Math.floor(companies.reduce((n, c) => n + c.months, 0) / 6) / 2); // rounded down to half years, e.g. "2.5"
+const CURRENT_ROLE = (() => { const c = companies.find(x => x.current) || companies[companies.length - 1]; return `${c.company}:${c.roles[c.roles.length - 1].title}`; })();
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
@@ -101,7 +115,7 @@ function Hero({ onProject }) {
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -55]);
   return <section id="home" className="hero" ref={ref}>
-    <div className="hero-top"><span>SOFTWARE DEVELOPER / FULL-STACK<br/><span className="muted">3+ YEARS OF EXPERIENCE</span></span><span className="availability"><i />OPEN TO NEW OPPORTUNITIES</span></div>
+    <div className="hero-top"><span>SOFTWARE DEVELOPER / FULL-STACK<br/><span className="muted">{YEARS}+ YEARS OF EXPERIENCE</span></span><span className="availability"><i />OPEN TO NEW OPPORTUNITIES</span></div>
     <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
     <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/portrait.png" alt="Portrait of Adarsh" width="959" height="1186" fetchPriority="high" /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
@@ -111,7 +125,7 @@ function Hero({ onProject }) {
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>Every commit.<br />A better product.</p></div>
-      <div className="hero-stats"><div><span className="display">3<span>+</span></span><p>YEARS OF<br/>EXPERIENCE</p></div><div><span className="display">20<span>+</span></span><p>PROJECTS<br/>SHIPPED</p></div><div className="hero-award-stat"><span className="display">6<span>+</span></span><a href="#awards" aria-label="See Adarsh’s awards">AWARDS WON<ArrowUpRight size={12}/></a></div><a href={RESUME} download><Download size={16}/><span>DOWNLOAD CV</span></a></div>
+      <div className="hero-stats"><div><span className="display">{YEARS}<span>+</span></span><p>YEARS OF<br/>EXPERIENCE</p></div><div><span className="display">20<span>+</span></span><p>PROJECTS<br/>SHIPPED</p></div><div className="hero-award-stat"><span className="display">6<span>+</span></span><a href="#awards" aria-label="See Adarsh’s awards">AWARDS WON<ArrowUpRight size={12}/></a></div><a href={RESUME} download><Download size={16}/><span>DOWNLOAD CV</span></a></div>
     </motion.div>
     <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><ArrowUpRight size={13} /></span>FEATURED CASE STUDY<span className="muted">FULL-STACK</span></button><span className="hero-scroll">SCROLL TO DISCOVER <ArrowDown size={13}/></span><span className="edition">SELECTED WORK / 2023–2026</span></div>
   </section>;
@@ -180,7 +194,7 @@ function Portfolio({ onProject }) {
 function Awards({onProject}) {
   const [expanded,setExpanded] = useState(false);
   const laurelPath = 'M48 94C8 68 9 30 35 5M22 61C8 60 3 49 3 44c12 0 19 6 19 17zm-5-19C5 35 6 23 8 19c11 5 13 14 9 23zm7-20C15 12 20 3 24 0c7 8 6 16 0 22zM31 79C17 79 8 70 7 64c13-2 22 4 24 15zm-3-18c-5-10-2-19 7-25 5 11 1 20-7 25zm10 24c-6-11-4-20 5-27 6 9 5 20-5 27z';
-  const proof = certificates.find(c => c.title.startsWith('Star Performer')) || certificates[0];
+  const proof = certificates.find(c => c.title.startsWith('Star Performer'));
   return <section id="awards" className={`recognition section-wrap ${expanded ? 'awards-expanded' : ''}`}>
     <Reveal className="recognition-intro">
       <span className="eyebrow">RECOGNITION & AWARDS</span>
@@ -192,7 +206,7 @@ function Awards({onProject}) {
         <span className="award-total-label">AWARDS WON</span>
       </div>
       <p>Products built with care.<br/>Recognition that keeps me shipping better work.</p>
-      <button className="text-link award-proof" onClick={()=>onProject({...proof,type:'image',category:'Award',description:`${proof.title}, ${proof.year}.`})}>VIEW CERTIFICATE<ArrowUpRight size={18}/></button>
+      {proof && <button className="text-link award-proof" onClick={()=>onProject({...proof,type:'image',category:'Award',description:`${proof.title}, ${proof.year}.`})}>VIEW CERTIFICATE<ArrowUpRight size={18}/></button>}
     </Reveal>
     <div className="recognition-list">
       <div className="recognition-list-head"><span>SELECTED RECOGNITION</span><span>2022 – 2026</span></div>
@@ -220,21 +234,81 @@ function About() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 75%'] });
   return <section id="about" className="about section-wrap" ref={ref}>
-    <Reveal className="about-lead"><div><span className="eyebrow">02 / BEHIND THE CODE</span><h2 className="display">NOT JUST CODE.<br/>BUT HOW IT <span className="accent">WORKS.</span></h2></div><p>I’m Adarsh, a software developer based in Pune with 3+ years of experience building web applications end to end, from database schemas and APIs to fast, polished interfaces.</p></Reveal>
+    <Reveal className="about-lead"><div><span className="eyebrow">02 / BEHIND THE CODE</span><h2 className="display">NOT JUST CODE.<br/>BUT HOW IT <span className="accent">WORKS.</span></h2></div><p>{profile.summary}</p></Reveal>
     <div className="studio-grid">
-      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">EDUCATION</p>{education.map(e => <div className="education-row" key={e.title}><strong>{e.title}</strong><span>{e.period}</span><p>{e.detail}</p></div>)}<div className="education-row"><strong>Certifications</strong><p>AWS · Meta · MongoDB University</p></div><p className="eyebrow accent skills-heading">TECH TOOLKIT</p><div className="skill-tags">{skills.map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{tools.map(([file, name]) => <img key={file} src={`./Asset/svg/tools/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
-      <div className="process-panel"><Reveal><h3 className="panel-heading">FROM INTERN TO ENGINEER 3+ YR</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{careerSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
+      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">EDUCATION</p>{education.map(e => <div className="education-row" key={e.title}><strong>{e.title}</strong><span>{e.period}</span><p>{e.detail}</p></div>)}<div className="education-row"><strong>Certifications</strong><p>{certificates.map(c => c.title).join(' · ')}</p></div><p className="eyebrow accent skills-heading">TECH TOOLKIT</p><div className="skill-tags">{skills.map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{tools.map(([file, name]) => <img key={file} src={`./Asset/svg/tools/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
+      <div className="process-panel"><Reveal><h3 className="panel-heading">FROM INTERN TO ENGINEER {YEARS}+ YR</h3></Reveal><CareerTimeline/></div>
       <Reveal className="quote-panel"><span className="quote-mark display">“</span><blockquote>From idea<br/>and architecture,<br/><em>to code<br/>that ships.</em></blockquote><span className="handwriting">Adarsh</span><div className="quote-bottom">LET’S BUILD<br/>THE NEXT RELEASE.<span className="quote-symbol" aria-hidden="true">✳</span></div></Reveal>
     </div>
   </section>;
 }
 
+/**
+ * Career timeline grouped by company: one number per company, a dot per role. A rail runs through
+ * every dot; between companies it carries a flowing "connection" (moving dashes + a travelling pulse).
+ * Dot positions are measured, so the rail stays attached when rows wrap or an entry is expanded.
+ */
+function CareerTimeline({ detailed = false }) {
+  const enabled = useContext(MotionContext);
+  const ref = useRef(null);
+  const [rail, setRail] = useState(null);
+  const [open, setOpen] = useState(detailed ? CURRENT_ROLE : null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        // offsetTop/Left ignore transforms, so rows that are still sliding in are measured at rest.
+        const points = [...el.querySelectorAll('[data-node]')].map(node => {
+          let x = node.offsetWidth / 2, y = node.offsetHeight / 2, n = node;
+          while (n && n !== el) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+          return { x, y, company: node.dataset.node === 'company' };
+        });
+        if (points.length) setRail({ x: points[0].x, top: points[0].y, bottom: points[points.length - 1].y, links: points.filter(p => p.company).map(p => p.y) });
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    el.querySelectorAll('.career-company').forEach(node => observer.observe(node));
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, []);
+  return <div className={`career ${detailed ? 'career--detailed' : ''} ${enabled ? '' : 'career--still'}`} ref={ref}>
+    {rail && <div className="career-rail" aria-hidden="true" style={{ left: rail.x, top: rail.top, height: Math.max(0, rail.bottom - rail.top) }}>
+      <motion.span className="career-rail-fill" style={{ scaleY: enabled ? scrollYProgress : 1 }}/>
+      {rail.links.slice(0, -1).map((y, i) => <span key={i} className="career-link" style={{ top: y - rail.top, height: rail.links[i + 1] - y }}>{enabled && <i/>}</span>)}
+    </div>}
+    <ol className="career-list">{companies.map(c => <li key={c.company} className={`career-company ${c.current ? 'is-current' : ''}`}>
+      <div className="career-head">
+        <span className="career-num display">{c.num}</span>
+        <span className="career-node" data-node="company"/>
+        <div className="career-head-text">{detailed ? <h3>{c.company}</h3> : <h4>{c.company}</h4>}<p>{monthLabel(c.start)} – {monthLabel(c.end)} · {durationLabel(c.months)}</p></div>
+        {c.current && <span className="career-live"><i/>NOW</span>}
+      </div>
+      <ul className="career-roles">{c.roles.map(r => {
+        const key = `${c.company}:${r.title}`;
+        const isOpen = open === key;
+        const id = `role-${key.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+        const head = <><span className="career-dot" data-node="role"/><span className="career-role-text"><strong>{r.title}</strong><span>{monthLabel(r.start)} – {monthLabel(r.end)} · {durationLabel(monthsBetween(r.start, r.end))}{detailed ? ` · ${r.type}` : ''}</span></span></>;
+        return <li key={key} className={`career-role ${isOpen ? 'is-open' : ''}`}>
+          {detailed ? <>
+            <button aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(isOpen ? null : key)}>{head}{isOpen ? <Minus size={16}/> : <Plus size={16}/>}</button>
+            <AnimatePresence initial={false}>{isOpen && <motion.div id={id} className="career-role-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{r.text}</p></motion.div>}</AnimatePresence>
+          </> : <div className="career-role-row">{head}</div>}
+        </li>;
+      })}</ul>
+    </li>)}</ol>
+  </div>;
+}
+
 function Journey({ onProject }) {
-  const [open, setOpen] = useState(0);
   return <section id="experience" className="journey section-wrap">
     <Reveal className="section-heading"><div><span className="eyebrow">03 / EXPERIENCE</span><h2>KEEP SHIPPING. KEEP LEARNING<span className="accent">.</span></h2></div><a className="text-link" href={RESUME} download>RESUME<Download size={16}/></a></Reveal>
-    <div className="journey-grid"><div className="experience-list">{experiences.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.date}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.text}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
-    <Reveal className="awards-panel"><p className="eyebrow">CERTIFICATIONS</p><h3 className="display">KEEP LEARNING.<br/><span className="accent">KEEP LEVELLING UP.</span></h3><div className="award-list">{certificates.map((cert, i) => <button key={cert.title} onClick={() => onProject({ ...cert, type: 'image', category: 'Certificate', description: 'Certificate from Adarsh’s archive.' })}><span>{String(i + 1).padStart(2, '0')}</span><span>{cert.title}<small>{cert.year}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
+    <div className="journey-grid"><div className="experience-list"><CareerTimeline detailed/></div>
+    <Reveal className="awards-panel"><p className="eyebrow">CERTIFICATIONS</p><h3 className="display">KEEP LEARNING.<br/><span className="accent">KEEP LEVELLING UP.</span></h3><div className="award-list">{certificates.map((cert, i) => <button key={cert.title} onClick={() => onProject({ ...cert, type: 'image', category: 'Certificate', description: 'Certificate from Adarsh’s archive.' })}><span>{String(i + 1).padStart(2, '0')}</span><span>{cert.title}<small>{cert.period || cert.year}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
   </section>;
 }
 
@@ -249,7 +323,7 @@ function Contact({ onProject }) {
   };
   return <section id="contact" className="contact section-wrap">
     <div className="contact-grid"><Reveal className="contact-intro"><span className="eyebrow">04 / YOUR NEXT PROJECT</span><h2 className="display">LET’S WORK<br/>TOGETHER<span className="accent">.</span></h2><p>Have a product to build or a role to fill?<br/>Let’s make something that ships.</p><Magnetic href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>START A CONVERSATION</Magnetic></Reveal>
-    <Reveal className="contact-links" delay={0.1}><a href="mailto:adarshkauthale2032@gmail.com"><Mail/><span><small>EMAIL</small>adarshkauthale2032@gmail.com</span><ArrowUpRight size={16}/></a><div><Linkedin/><span><small>LINKEDIN</small>Adarsh</span></div><div><Briefcase/><span><small>NAUKRI</small>Adarsh</span></div><a href="https://www.instagram.com/adarsh_0777/" target="_blank" rel="noopener noreferrer"><Instagram/><span><small>INSTAGRAM</small>@adarsh_0777</span><ArrowUpRight size={16}/></a><a href="tel:+917385282434"><Phone/><span><small>PHONE / WHATSAPP</small>+91 738-5282-434</span><ArrowUpRight size={16}/></a><div><MapPin/><span><small>BASED IN</small>Pune, India</span></div></Reveal>
+    <Reveal className="contact-links" delay={0.1}><a href="mailto:adarshkauthale2032@gmail.com"><Mail/><span><small>EMAIL</small>adarshkauthale2032@gmail.com</span><ArrowUpRight size={16}/></a><a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin/><span><small>LINKEDIN</small>Adarsh Kauthale</span><ArrowUpRight size={16}/></a>{contact.naukri && <a href={contact.naukri} target="_blank" rel="noopener noreferrer"><Briefcase/><span><small>NAUKRI</small>Adarsh Kauthale</span><ArrowUpRight size={16}/></a>}<a href="tel:+917385282434"><Phone/><span><small>PHONE / WHATSAPP</small>+91 738-5282-434</span><ArrowUpRight size={16}/></a><div><MapPin/><span><small>BASED IN</small>Pune, India</span></div></Reveal>
     <Reveal className="contact-reel" delay={0.2}><button onClick={() => onProject(featured[0])} aria-label="Open featured case study"><div className="reel-screen"><span className="reel-screen-top">ADARSH AK<span>CASE STUDY / FEATURED</span></span><MediaImage src={featured[0]?.image} alt={featured[0]?.title}/><span className="reel-screen-title display">SHIP IT.<br/><span>MAKE IT SCALE.</span></span><span className="play-circle"><ArrowUpRight size={20}/></span></div><span className="reel-caption">OPEN THE CASE STUDY.</span></button></Reveal></div>
     <Reveal><details className="project-brief"><summary>Tell me about your project <Plus size={19}/></summary><form onSubmit={send}><label>Your name<input name="name" required placeholder="Name or company" autoComplete="name" maxLength="100"/></label><label>Project type<select name="type"><option>Web Application</option><option>Backend / API</option><option>Frontend / UI</option><option>Mobile App</option><option>Full-time Role</option><option>Freelance / Contract</option><option>Something else</option></select></label><label className="brief-message">About the project<textarea name="message" required rows="3" placeholder="Share the idea, requirements and timeline…" maxLength="3000"/></label><button className="solid-button" type="submit">Continue to WhatsApp <ArrowUpRight size={18}/></button><p className="form-note" role="status">{sent ? 'Your message is drafted in WhatsApp. Press Send there to start the conversation.' : 'Your brief opens as a draft message in WhatsApp.'}</p></form></details></Reveal>
   </section>;
@@ -314,9 +388,8 @@ function App() {
         <a className="wordmark" href="#home">ADARSH<span>AK</span></a>
         <span>© {new Date().getFullYear()} ADARSH. EVERY COMMIT HAS A PURPOSE.</span>
         <div>
-          <a aria-label="LinkedIn"><Linkedin size={17}/></a>
-          <a aria-label="Naukri"><Briefcase size={17}/></a>
-          <a href="https://www.instagram.com/adarsh_0777/" target="_blank" rel="noopener noreferrer" aria-label="Instagram adarsh_0777"><Instagram size={17}/></a>
+          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
+          {contact.naukri && <a href={contact.naukri} target="_blank" rel="noopener noreferrer" aria-label="Naukri"><Briefcase size={17}/></a>}
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Phone size={17}/></a>
           <a href="#home" aria-label="Back to top"><ArrowUpRight size={18}/></a>
         </div>

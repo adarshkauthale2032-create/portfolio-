@@ -57,11 +57,19 @@ def load_projects(path: Path, source: str, **_: Any) -> list[Document]:
 
 def load_certificates(path: Path, source: str, **_: Any) -> list[Document]:
     certs = json.loads(path.read_text())
-    lines = [f"- {c['title']} ({c.get('year', 'year not stated')})" for c in certs]
+    lines = [f"- {c['title']} ({c.get('period') or c.get('year', 'year not stated')})" for c in certs]
     docs = [_doc("certifications:all", "Certifications and certificates listed on Adarsh's portfolio:\n" + "\n".join(lines), source=source, source_type="certificates", category="Certifications", title="Certifications")]
     for c in certs:
-        docs.append(_doc(f"certificate:{_slug(c['title'])}", f"Certificate: {c['title']}, earned in {c.get('year', 'an unstated year')}.", source=source, source_type="certificates", category="Certifications", title=c["title"], entity=c["title"], year=c.get("year")))
+        docs.append(_doc(f"certificate:{_slug(c['title'])}", f"Certificate: {c['title']}, " + (f"completed {c['period']}." if c.get("period") else f"earned in {c.get('year', 'an unstated year')}."), source=source, source_type="certificates", category="Certifications", title=c["title"], entity=c["title"], year=c.get("year")))
     return docs
+
+
+def _month(value: str | None) -> str:
+    """"2024-05" -> "May 2024"; empty/None -> "present"."""
+    if not value:
+        return "present"
+    year, month = value.split("-")
+    return f"{['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(month) - 1]} {year}"
 
 
 def load_profile(path: Path, source: str, **_: Any) -> list[Document]:
@@ -76,19 +84,31 @@ def load_profile(path: Path, source: str, **_: Any) -> list[Document]:
         _doc("profile:education", f"{name}'s education:\n" + "\n".join(f"- {e['title']} ({e['period']}): {e['detail']}" for e in p.get("education", [])),
              source=source, source_type="profile", category="Education", title="Education"),
     ]
-    jobs = p.get("experiences", [])
-    docs.append(_doc("experience:overview", f"{name}'s work experience timeline (most recent first):\n" + "\n".join(f"- {j['date']}: {j['title']}, {j['place']}" for j in jobs)
-                     + "\n\nCareer path:\n" + "\n".join(f"{s[0]}. {s[1]}: {s[2]}" for s in p.get("careerSteps", [])),
+    companies = p.get("career", [])
+    overview = [f"{name}'s work experience, in order (one company at a time, roles from first to latest):"]
+    for i, company in enumerate(companies, 1):
+        roles = company.get("roles", [])
+        first, last = roles[0], roles[-1]
+        overview.append(f"{i}. {company['company']} ({_month(first['start'])} to {_month(last.get('end'))}"
+                        + (", current employer" if not last.get("end") else "") + ")")
+        overview += [f"   - {r['title']} ({r.get('type', '')}): {_month(r['start'])} to {_month(r.get('end'))}" for r in roles]
+    docs.append(_doc("experience:overview", "\n".join(overview) + f"\nTotal professional experience: {p.get('yearsOfExperience', '')} years.",
                      source=source, source_type="profile", category="Experience", title="Experience overview"))
-    for j in jobs:
-        docs.append(_doc(f"experience:{_slug(j['title'] + '-' + j['company'])}", f"Role: {j['title']}\nCompany: {j['place']}\nDates: {j['date']}\n\n{j['text']}",
-                         source=source, source_type="profile", category="Experience", title=f"{j['title']} at {j['company']}", company=j["company"]))
+    for company in companies:
+        for r in company.get("roles", []):
+            docs.append(_doc(f"experience:{_slug(r['title'] + '-' + company['company'])}",
+                             f"Role: {r['title']}\nCompany: {company['company']}\nType: {r.get('type', '')}\nDates: {_month(r['start'])} to {_month(r.get('end'))}"
+                             + ("\nThis is his current role." if not r.get("end") else "") + f"\n\n{r.get('text', '')}",
+                             source=source, source_type="profile", category="Experience", title=f"{r['title']} at {company['company']}", company=company["company"]))
     docs.append(_doc("awards:all", f"Awards and recognition won by {name}:\n" + "\n".join(f"- {a['year']}: {a['title']} ({a['event']})" for a in p.get("awards", [])),
                      source=source, source_type="profile", category="Achievements", title="Awards and recognition"))
     c = p.get("contact", {})
-    contact = (f"How to contact {name}:\n- Email: {c.get('email')}\n- Phone / WhatsApp: {c.get('phone')}\n- WhatsApp chat link: {c.get('whatsapp')}\n"
-               f"- Instagram: {c.get('instagram')} ({c.get('instagramUrl')})\n- LinkedIn: listed on the site as \"{c.get('linkedin')}\"\n- Naukri: listed on the site as \"{c.get('naukri')}\"\n"
-               f"- Based in: {c.get('basedIn')}\n- Resume: downloadable from the Experience section ({c.get('resume')})\n- {c.get('contactForm', '')}")
+    lines = [f"How to contact {name}:", f"- Email: {c.get('email')}", f"- Phone / WhatsApp: {c.get('phone')}", f"- WhatsApp chat link: {c.get('whatsapp')}"]
+    for label, key in (("LinkedIn", "linkedin"), ("Naukri", "naukri")):
+        if c.get(key):
+            lines.append(f"- {label}: {c[key]}")
+    lines += [f"- Based in: {c.get('basedIn')}", f"- Resume: downloadable from the Experience section ({c.get('resume')})", f"- {c.get('contactForm', '')}"]
+    contact = "\n".join(lines)
     docs.append(_doc("profile:contact", contact, source=source, source_type="profile", category="Contact", title="Contact information"))
     return docs
 

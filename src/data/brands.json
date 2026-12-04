@@ -4,10 +4,6 @@
     "name": "React"
   },
   {
-    "file": "nextdotjs.svg",
-    "name": "Next.js"
-  },
-  {
     "file": "typescript.svg",
     "name": "TypeScript"
   },
@@ -40,12 +36,20 @@
     "name": "Redis"
   },
   {
-    "file": "docker.svg",
-    "name": "Docker"
+    "file": "valkey.svg",
+    "name": "Valkey"
   },
   {
-    "file": "kubernetes.svg",
-    "name": "Kubernetes"
+    "file": "supabase.svg",
+    "name": "Supabase"
+  },
+  {
+    "file": "pgvector.svg",
+    "name": "pgvector"
+  },
+  {
+    "file": "docker.svg",
+    "name": "Docker"
   },
   {
     "file": "graphql.svg",
@@ -54,10 +58,6 @@
   {
     "file": "tailwindcss.svg",
     "name": "Tailwind CSS"
-  },
-  {
-    "file": "jest.svg",
-    "name": "Jest"
   },
   {
     "file": "git.svg",
@@ -70,5 +70,17 @@
   {
     "file": "python.svg",
     "name": "Python"
+  },
+  {
+    "file": "amazonbedrock.svg",
+    "name": "Amazon Bedrock"
+  },
+  {
+    "file": "langchain.svg",
+    "name": "LangChain"
+  },
+  {
+    "file": "langgraph.svg",
+    "name": "LangGraph"
   }
 ]
