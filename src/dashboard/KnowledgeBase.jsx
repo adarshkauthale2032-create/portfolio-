@@ -96,7 +96,7 @@ export function KnowledgeBase({ onSignedOut }) {
   return <div className="feed-dash" id="knowledge">
     <p className="muted dash-intro">Upload documents about Adarsh (CV, project write-ups, notes). The assistant learns from them automatically after each upload.</p>
 
-    {overview && !overview.embedding_model_ready && <p className="feed-warn"><AlertTriangle size={16}/>Ollama or the <code>nomic-embed-text</code> model isn’t running. Files will be saved, but the assistant can’t learn from them until Ollama is started.</p>}
+    {overview && !overview.embedding_model_ready && <p className="feed-warn"><AlertTriangle size={16}/>The embedding model isn’t reachable right now (Ollama stopped, or the Gemini API key/network has a problem). Files will be saved, but the assistant can’t learn from them until it’s reachable again.</p>}
     {error && <p className="feed-error" role="alert">{error} <button onClick={() => setError('')} aria-label="Dismiss"><X size={14}/></button></p>}
 
     <section className={`feed-drop ${dragging ? 'is-over' : ''}`}

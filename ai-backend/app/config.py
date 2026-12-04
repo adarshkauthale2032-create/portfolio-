@@ -29,6 +29,17 @@ class Settings(BaseSettings):
     supabase_service_role_key: str = ""
     supabase_timeout_seconds: float = 8.0
 
+    # --- Which AI writes the answers: "ollama" (local model) or "gemini" (Google Gemini API) --
+    llm_provider: str = "ollama"
+
+    # --- Google Gemini API (server side only) -----------------------------------
+    gemini_api_key: str = ""
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    gemini_chat_model: str = "gemini-2.5-flash"
+    # Thinking tokens add latency; 0 turns them off. Leave empty for models that don't support it.
+    gemini_thinking_budget: int | None = 0
+    gemini_timeout_seconds: float = 60.0
+
     # --- Ollama LLM ----------------------------------------------------------
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_chat_model: str = "gemma3:4b"
@@ -40,7 +51,7 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 700
 
     # --- Embeddings (must be identical for ingestion and querying) -----------
-    embedding_provider: str = "ollama"
+    embedding_provider: str = "ollama"  # "ollama" or "gemini" (then EMBEDDING_MODEL=gemini-embedding-001)
     embedding_model: str = "nomic-embed-text"
     embedding_dimensions: int = 768
     embedding_document_prefix: str = "search_document: "
@@ -89,6 +100,23 @@ class Settings(BaseSettings):
     @classmethod
     def _lower_emails(cls, value: list[str]) -> list[str]:
         return [e.strip().lower() for e in value if e and e.strip()]
+
+    @field_validator("gemini_thinking_budget", mode="before")
+    @classmethod
+    def _empty_budget(cls, value):
+        return None if value == "" else value
+
+    @property
+    def uses_ollama(self) -> bool:
+        return "ollama" in (self.llm_provider, self.embedding_provider)
+
+    @property
+    def uses_gemini(self) -> bool:
+        return "gemini" in (self.llm_provider, self.embedding_provider)
+
+    @property
+    def chat_model_name(self) -> str:
+        return self.gemini_chat_model if self.llm_provider == "gemini" else self.ollama_chat_model
 
     @property
     def supabase_configured(self) -> bool:

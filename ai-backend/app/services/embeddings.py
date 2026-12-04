@@ -23,6 +23,14 @@ def build_embed_model(settings: Settings) -> BaseEmbedding:
             embed_batch_size=16,
             client_kwargs={"timeout": settings.ollama_read_timeout_seconds},
         )
+    if settings.embedding_provider == "gemini":
+        from app.services.gemini import GeminiEmbedding
+
+        if not settings.gemini_api_key:
+            raise ValueError("EMBEDDING_PROVIDER=gemini needs GEMINI_API_KEY")
+        # Gemini uses task types (document vs. query) instead of text prefixes.
+        return GeminiEmbedding(model_name=settings.embedding_model, api_key=settings.gemini_api_key, base_url=settings.gemini_base_url,
+                               dimensions=settings.embedding_dimensions, timeout_seconds=settings.gemini_timeout_seconds, embed_batch_size=50)
     raise ValueError(f"Unsupported EMBEDDING_PROVIDER '{settings.embedding_provider}'")
 
 

@@ -153,12 +153,7 @@ async def _overview(container: Container) -> dict:
             kb = await container.rag.knowledge_base_status()
         except AppError:
             pass
-    llm_ready = False
-    try:
-        models = await container.ollama.list_models()
-        llm_ready = container.settings.embedding_model in models
-    except AppError:
-        pass
+    llm_ready = (await container.model_status())["embedding_model_ready"]
     st = container.knowledge_admin.status
     return {
         "files": container.knowledge_admin.list_files(),
