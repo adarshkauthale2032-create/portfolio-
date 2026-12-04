@@ -18,10 +18,10 @@ html[data-motion="off"] .bw-pending{opacity:1!important}
 .career-rail-fill{position:absolute;inset:0;background:var(--red);transform-origin:top;opacity:.55}
 .career-link{position:absolute;left:0;width:1px;overflow:visible}
 .career-link i{position:absolute;left:50%;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff3f4;box-shadow:0 0 0 2px rgba(255,90,104,.55),0 0 10px 3px rgba(255,90,104,.9),0 0 26px 8px rgba(227,43,60,.45);animation:career-pulse 2.6s cubic-bezier(.45,0,.55,1) infinite}
-.career-link i:before{content:"";position:absolute;left:50%;bottom:50%;width:3px;height:72px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(to top,rgba(255,120,132,.95),rgba(227,43,60,.45) 45%,rgba(227,43,60,0));filter:blur(.6px)}
+.career-link i:before{content:"";position:absolute;left:50%;top:50%;width:3px;height:72px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(to bottom,rgba(255,120,132,.95),rgba(227,43,60,.45) 45%,rgba(227,43,60,0));filter:blur(.6px)}
 .career-link i:after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,90,104,.35),rgba(255,90,104,0) 70%);animation:career-glow .9s ease-in-out infinite alternate}
 @keyframes career-glow{from{opacity:.55;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
-@keyframes career-pulse{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes career-pulse{0%{top:100%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:0;opacity:0}}
 .career-company{position:relative;z-index:1;padding-bottom:26px}
 .career-company:last-child{padding-bottom:0}
 .career-head{display:grid;grid-template-columns:28px 20px 1fr auto;gap:14px;align-items:start}
@@ -41,7 +41,7 @@ html[data-motion="off"] .bw-pending{opacity:1!important}
 .career-role-text{display:grid;gap:2px}
 .career-role-text strong{font-size:11px;font-weight:600;line-height:1.5}
 .career-role-text span{font-size:9.5px;color:var(--muted);line-height:1.5}
-.career-role:last-child .career-dot,.career-role.is-open .career-dot{border-color:var(--red);background:var(--red)}
+.career-company.is-current .career-role:first-child .career-dot,.career-role.is-open .career-dot{border-color:var(--red);background:var(--red)}
 /* Experience section: larger, expandable roles */
 .career--detailed .career-company{padding-bottom:40px}
 .career--detailed .career-num{font-size:28px;line-height:1.1}

@@ -28,12 +28,13 @@ const thisMonth = () => { const d = new Date(); return { y: d.getFullYear(), m: 
 const monthsBetween = (start, end) => { const a = parseMonth(start), b = end ? parseMonth(end) : thisMonth(); return Math.max(1, (b.y - a.y) * 12 + (b.m - a.m) + 1); };
 const monthLabel = value => { if (!value) return 'Present'; const { y, m } = parseMonth(value); return `${MONTHS[m - 1]} ${y}`; };
 const durationLabel = months => { const y = Math.floor(months / 12), m = months % 12; return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
-const companies = career.map((c, i) => {
+// profile.json lists companies and roles oldest first; the page shows the latest on top.
+const companies = career.map(c => {
   const start = c.roles[0].start, end = c.roles[c.roles.length - 1].end;
-  return { ...c, num: String(i + 1).padStart(2, '0'), start, end, current: !end, months: monthsBetween(start, end) };
-});
+  return { ...c, roles: [...c.roles].reverse(), start, end, current: !end, months: monthsBetween(start, end) };
+}).reverse().map((c, i) => ({ ...c, num: String(i + 1).padStart(2, '0') }));
 const YEARS = String(Math.floor(companies.reduce((n, c) => n + c.months, 0) / 6) / 2); // rounded down to half years, e.g. "2.5"
-const CURRENT_ROLE = (() => { const c = companies.find(x => x.current) || companies[companies.length - 1]; return `${c.company}:${c.roles[c.roles.length - 1].title}`; })();
+const CURRENT_ROLE = `${companies[0].company}:${companies[0].roles[0].title}`;
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
@@ -246,7 +247,7 @@ function About() {
 
 /**
  * Career timeline grouped by company: one number per company, a dot per role. A rail runs through
- * every dot; between companies it carries a flowing "connection" (moving dashes + a travelling pulse).
+ * every dot; between companies a pulse of light travels up from the earlier company to the later one.
  * Dot positions are measured, so the rail stays attached when rows wrap or an entry is expanded.
  */
 function CareerTimeline({ detailed = false }) {
