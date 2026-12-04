@@ -43,6 +43,7 @@ export function ChatLauncher({ hidden = false }) {
     </motion.div>}</AnimatePresence>
     <button ref={buttonRef} className={`chat-launcher ${open ? 'is-open' : ''}`} onClick={() => (open ? close() : openChat())} onPointerEnter={() => loadWindow().catch(() => {})}
       aria-label={open ? 'Close AI assistant' : 'Open AI assistant'} aria-expanded={open} aria-controls="ak-chat-window" aria-haspopup="dialog">
+      {!open && <span className="chat-waves" aria-hidden="true"><i/><i/><i/></span>}
       <span className="chat-launcher-icon">{open ? <X size={22}/> : <BotFace size={34}/>}</span>
       {unread && !open && <span className="chat-unread" aria-label="New message"/>}
     </button>
