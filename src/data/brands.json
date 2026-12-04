@@ -82,5 +82,9 @@
   {
     "file": "langgraph.svg",
     "name": "LangGraph"
+  },
+  {
+    "file": "mcp.svg",
+    "name": "MCP"
   }
 ]

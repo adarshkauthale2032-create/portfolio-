@@ -34,6 +34,7 @@
     "Valkey & Redis",
     "LangChain & LangGraph",
     "Amazon Bedrock",
+    "MCP (Model Context Protocol)",
     "Docker & AWS",
     "System Design",
     "Testing & CI/CD"
@@ -73,21 +74,21 @@
           "type": "Internship",
           "start": "2024-05",
           "end": "2024-08",
-          "text": "Fixed bugs and built small features under mentorship, wrote API endpoints and tests, and got comfortable with Git, code reviews and agile ceremonies in a large codebase."
+          "text": "Started my career as a Full Stack Developer Intern, gaining hands-on experience in web application development using React.js, Spring Boot and FastAPI. Worked on frontend UI development, API integration, bug fixing and database operations while learning enterprise development workflows, Git version control and Agile methodologies. Assisted senior developers in building scalable government and enterprise applications and developed a strong foundation in REST APIs, SQL and responsive web design."
         },
         {
           "title": "Software Developer Trainee",
           "type": "Trainee",
           "start": "2024-08",
           "end": "2024-12",
-          "text": "Graduate engineering programme: shipped production tickets through code review, learned the team’s CI/CD workflow and built internal tools with React and Express."
+          "text": "Progressed to a Software Engineer Trainee role with increased responsibility in backend and frontend development. Contributed to developing secure RESTful APIs, database schema design and role-based access systems using JWT authentication. Worked on real-time dashboards, payment integrations, complaint management systems and optimisation of application workflows using PostgreSQL/MySQL. Collaborated with cross-functional teams and gained practical exposure to Docker, cloud deployments and production-level debugging."
         },
         {
           "title": "Software Developer",
           "type": "Full-time",
           "start": "2024-12",
           "end": "2026-07",
-          "text": "Delivered features across the product’s frontend and REST APIs, improved page load and query performance, wrote unit and integration tests, and supported production releases."
+          "text": "Worked as a Full Stack Software Engineer building scalable, production-grade government and enterprise applications using Java, Spring Boot, FastAPI, Node.js, React.js and a microservices architecture. Developed secure APIs, integrated third-party services such as Razorpay and WhatsApp APIs, implemented RBAC security, and optimised system performance using Redis and SQL databases. Delivered cloud-ready deployments with Docker and AWS, with strong expertise in system design, real-time workflows and high-performance application development in Agile environments."
         }
       ]
     },
@@ -99,7 +100,7 @@
           "type": "Full-time",
           "start": "2026-09",
           "end": null,
-          "text": "Building and maintaining customer-facing web applications end to end: React interfaces, Node.js services and PostgreSQL data models. Owning features from design review through code review, testing and production rollout."
+          "text": "Building and deploying AI agents and LLM-powered features for production products. Designing multi-step agent workflows with LangChain and LangGraph, running models through Amazon Bedrock, and connecting agents to tools and company data with MCP (Model Context Protocol) servers. Developing retrieval-augmented generation (RAG) pipelines on PostgreSQL with pgvector and Supabase, with Valkey for caching, wrapped in secure FastAPI and Node.js services. Taking AI features from prototype through evaluation and guardrails to Docker-based deployment on AWS and production monitoring."
         }
       ]
     }
