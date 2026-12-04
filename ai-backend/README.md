@@ -200,11 +200,8 @@ See `.env.example` for every variable and its default. The required ones are `SU
 
 ## 11. Production deployment
 
-The site is static, but the backend needs a machine that can run Ollama (a VM, or a GPU host for larger models). Vercel cannot host Ollama.
+Current setup: the site is on **Vercel**, this backend is on **Render** (free plan, Frankfurt), the AI is the **Google Gemini API**, and data, auth and uploads are in **Supabase**. Vercel forwards `/api/*` to Render. Which settings to use, what to deploy where and how: see **Live deployment** in the [root README](../README.md#live-deployment).
 
-1. **Backend**: on a VM, run `docker compose -f ai-backend/docker-compose.yml up -d --build`, pull the two models, then run `python -m ingest` inside the `api` container. Put Caddy or Nginx with TLS in front, for example at `https://api.yourdomain.com`. Set `ENVIRONMENT=production` (this turns off `/api/docs`), `CORS_ORIGINS=https://yourdomain.com`, and set `TRUST_PROXY_HEADERS=true` only behind that proxy.
-2. **Frontend** (Vercel or any static host): the build command is `CHAT_API_BASE=https://api.yourdomain.com npm run build`, and the output directory is the repository root (`index.html` + `Asset/`). Alternatively, keep `CHAT_API_BASE` empty and add a rewrite from `/api/:path*` to the backend.
-3. **Dashboard**: set `PUBLIC_SITE_URL=https://yourdomain.com` and add `https://yourdomain.com/dashboard` to Supabase's Redirect URLs (and update its Site URL). Add a redirect from `/feed-data` to `/dashboard` on the static host if old links matter.
-4. The rate limiter and conversation cache are kept in memory, per process. Run one API instance, or move them to Redis before scaling out.
+Self-hosting alternative with Ollama: on a VM with at least 8 GB RAM, run `docker compose -f ai-backend/docker-compose.yml up -d --build`, pull the two models, then run `python -m ingest` inside the `api` container. For a small VPS without Ollama, use `deploy/vps/`.
 
-Before calling it production-ready, still to check: load testing against your real hardware's model throughput, TLS and CORS on the real domains, Supabase backups and log retention, and monitoring of `/api/health`.
+The rate limiter, conversation cache and ingest job state are kept in memory, per process. Run one API instance, or move them to Redis before scaling out.
