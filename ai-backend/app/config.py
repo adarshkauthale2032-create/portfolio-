@@ -41,9 +41,11 @@ class Settings(BaseSettings):
     # --- Google Gemini API (server side only) -----------------------------------
     gemini_api_key: str = ""
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
-    gemini_chat_model: str = "gemini-2.5-flash"
+    gemini_chat_model: str = "gemini-3.5-flash-lite"
     # Thinking tokens add latency; 0 turns them off. Leave empty for models that don't support it.
     gemini_thinking_budget: int | None = 0
+    # Gemini 3+ models take a thinking *level* instead of a budget: minimal, low, medium or high.
+    gemini_thinking_level: str = "low"
     gemini_timeout_seconds: float = 60.0
 
     # --- Ollama LLM ----------------------------------------------------------

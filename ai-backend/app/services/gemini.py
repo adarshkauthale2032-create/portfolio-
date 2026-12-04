@@ -9,6 +9,7 @@ import asyncio
 import json
 import logging
 import math
+import re
 from typing import Any, AsyncIterator
 
 import httpx
@@ -78,6 +79,12 @@ class GeminiClient:
         return names
 
 
+def _uses_thinking_level(model: str) -> bool:
+    """Gemini 3 and later replace thinkingBudget with thinkingLevel (sending a budget is rejected)."""
+    match = re.match(r"(?:models/)?gemini-(\d+)", model)
+    return bool(match) and int(match.group(1)) >= 3
+
+
 def to_gemini_request(messages: list[dict[str, str]], settings: Settings) -> dict[str, Any]:
     """OpenAI/Ollama-style messages -> Gemini generateContent body."""
     system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
@@ -91,8 +98,11 @@ def to_gemini_request(messages: list[dict[str, str]], settings: Settings) -> dic
         else:
             contents.append({"role": role, "parts": [{"text": m["content"]}]})
     config: dict[str, Any] = {"temperature": settings.llm_temperature, "maxOutputTokens": settings.llm_max_tokens}
-    if settings.gemini_thinking_budget is not None:
-        # Thinking adds latency and spends the output budget; a portfolio assistant doesn't need it.
+    # Thinking adds latency and spends the output budget; a portfolio assistant needs little of it.
+    if _uses_thinking_level(settings.gemini_chat_model):
+        if settings.gemini_thinking_level:
+            config["thinkingConfig"] = {"thinkingLevel": settings.gemini_thinking_level}
+    elif settings.gemini_thinking_budget is not None:
         config["thinkingConfig"] = {"thinkingBudget": settings.gemini_thinking_budget}
     body: dict[str, Any] = {"contents": contents, "generationConfig": config}
     if system:

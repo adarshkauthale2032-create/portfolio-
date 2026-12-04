@@ -13,7 +13,8 @@ KEY = "test-gemini-key"
 
 
 def settings(**kw):
-    return make_settings(llm_provider="gemini", gemini_api_key=KEY, gemini_chat_model="gemini-test-flash", **kw)
+    kw.setdefault("gemini_chat_model", "gemini-test-flash")
+    return make_settings(llm_provider="gemini", gemini_api_key=KEY, **kw)
 
 
 def sse(*chunks):
@@ -41,6 +42,13 @@ def test_messages_become_gemini_request():
     assert body["contents"][2]["parts"][0]["text"] == "context\n\nQ2"
     assert body["generationConfig"]["thinkingConfig"] == {"thinkingBudget": 0}
     assert "thinkingConfig" not in to_gemini_request([{"role": "user", "content": "x"}], settings(gemini_thinking_budget=None))["generationConfig"]
+
+
+def test_gemini3_uses_thinking_level_not_budget():
+    body = to_gemini_request([{"role": "user", "content": "x"}], settings(gemini_chat_model="gemini-3.5-flash-lite", gemini_thinking_level="low"))
+    assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}
+    body = to_gemini_request([{"role": "user", "content": "x"}], settings(gemini_chat_model="models/gemini-3-pro", gemini_thinking_level=""))
+    assert "thinkingConfig" not in body["generationConfig"]
 
 
 async def test_chat_streams_text_and_sends_key_in_header_only():
