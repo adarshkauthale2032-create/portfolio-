@@ -26,13 +26,14 @@ The portfolio is public. The dashboard and everything under `/api/admin/*` are o
 
 | Piece | Where it runs | Status |
 |---|---|---|
-| Static site (`index.html`, `dashboard/`, `Asset/`) | Vercel project `adarsh-kauthale-portfolio`, https://adarsh-kauthale-portfolio.vercel.app | Live (deployed with `vercel deploy --prod` from a local folder; GitHub auto-deploy is **not** connected yet) |
-| AI backend (FastAPI) | Owner's local Linux machine, `127.0.0.1:8010` | Works locally. **Not publicly hosted yet**, so on Vercel the chat shows "Offline" and the dashboard says "The AI backend is not running" |
-| LLM + embeddings (Ollama) | Owner's local machine (systemd service, CPU only) | `gemma3:4b` (chat) + `nomic-embed-text` (embeddings) |
-| Database + Auth | Supabase (hosted Postgres + pgvector + Auth) | Migrations `001` and `002` applied; magic-link auth configured |
-| Source code | GitHub `adarshkauthale2032-create/portfolio-`, branches `main` and `feature/ai-chatbot-dashboard` | `main` is the main line |
+| Static site (`index.html`, `dashboard/`, `Asset/`) | Vercel project `adarsh-kauthale-portfolio`, https://adarsh-kauthale-portfolio.vercel.app | Live (deployed with `vercel deploy --prod` from a local folder; GitHub auto-deploy is **not** connected). `vercel.json` rewrites `/api/*` to the Render backend |
+| AI backend (FastAPI) | Render free web service `adarsh-portfolio-api-eu` (Frankfurt), https://adarsh-portfolio-api-eu.onrender.com | Live. Sleeps after 15 min idle (first request then takes ~1 min) |
+| LLM + embeddings (production) | Google Gemini API | `gemini-3.5-flash-lite` (chat, temperature 0) + `gemini-embedding-001` (768-dim embeddings) |
+| LLM + embeddings (local option) | Ollama on the owner's machine | `gemma3:4b` + `nomic-embed-text`. **Do not ingest with Ollama** while production uses Gemini: one database = one embedding model |
+| Database, Auth, Storage | Supabase (Postgres + pgvector + Auth + Storage bucket `knowledge-uploads`) | Migrations `001` and `002` applied; magic-link auth configured for localhost and the Vercel `/dashboard` |
+| Source code | GitHub `adarshkauthale2032-create/portfolio-` | Render deploys branch `feature/gemini-provider` (merge to `main`, then switch Render to `main`) |
 
-**To make the chatbot work in production**, the backend and Ollama must run on a reachable server, and Vercel must forward `/api/*` to it (see section 13).
+The assistant only answers questions about Adarsh (from the knowledge base), about itself (fixed architecture description in `app/services/prompts.py`), and small talk. Everything else is declined.
 
 ---
 
@@ -590,29 +591,25 @@ Non-GET calls need the header `X-Admin-Request: 1`. Everything except the sign-i
 - The project had been **paused**; it was resumed with `POST /v1/projects/<id>/unpause`.
 - Optional: `vercel git connect` to deploy on every push to `main`.
 
-### 13.2 Backend (to do: required for a working live chatbot and dashboard)
+### 13.2 Backend → Render (current)
 
-Option A (keeps the current design): a VM with ≥ 8 GB RAM.
-```bash
-docker compose -f ai-backend/docker-compose.yml up -d --build
-docker compose -f ai-backend/docker-compose.yml exec ollama ollama pull gemma3:4b
-docker compose -f ai-backend/docker-compose.yml exec ollama ollama pull nomic-embed-text
-docker compose -f ai-backend/docker-compose.yml exec api python -m ingest
-```
-Then:
-1. Put Caddy or Nginx with TLS in front of it, for example at `https://api.yourdomain.com`.
-2. Set in `.env`:
-   - `ENVIRONMENT=production`;
-   - `TRUST_PROXY_HEADERS=true`, only behind that proxy;
-   - `PUBLIC_SITE_URL=https://adarsh-kauthale-portfolio.vercel.app`.
-3. Add a Vercel rewrite `{"source":"/api/:path*","destination":"https://api.yourdomain.com/api/:path*"}` to `vercel.json`. This keeps everything same-origin, so cookies and CORS just work.
-4. Add `https://adarsh-kauthale-portfolio.vercel.app/dashboard` to Supabase Redirect URLs and update the Site URL.
-5. Upload persistence: `knowledge/uploads/` lives on the server's disk, so mount it as a volume.
-
-Option B: replace Ollama with a hosted LLM and embeddings API (e.g. Groq or Gemini). The backend could then run on small or serverless hosts. This needs code changes:
-- a new `ChatModel` and embedding implementation;
-- Supabase Storage instead of the local uploads folder;
-- re-ingesting with an embedding model that has 768 dimensions (or a migration to change the dimension).
+- Free web service, region **Frankfurt**. Do not use Singapore: Google rejects Gemini calls from there with "User location is not supported".
+- Root directory `ai-backend`; build `pip install -r requirements.txt`; start `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1`; health check `/api/health`; `PYTHON_VERSION=3.12.8`.
+- Created and managed through the Render REST API (`https://api.render.com/v1`, bearer API key). Because the repo is linked by public URL, **pushes do not auto-deploy**. Trigger one with `POST /v1/services/<id>/deploys {"commitId": "<sha>"}` or from the Render dashboard.
+- Production env vars (set on Render, never in git):
+  - `ENVIRONMENT=production`, `TRUST_PROXY_HEADERS=true`;
+  - `CORS_ORIGINS` and `PUBLIC_SITE_URL` = `https://adarsh-kauthale-portfolio.vercel.app`;
+  - `LLM_PROVIDER=gemini`, `EMBEDDING_PROVIDER=gemini`, `EMBEDDING_MODEL=gemini-embedding-001`;
+  - `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL=gemini-3.5-flash-lite`, `LLM_TEMPERATURE=0`;
+  - `UPLOAD_STORAGE=supabase`, `UPLOAD_BUCKET=knowledge-uploads`, `INGEST_ON_STARTUP=true`;
+  - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS`, `ADMIN_SESSION_SECRET` (its own random value).
+- Render's disk is wiped on every restart. So dashboard uploads are mirrored to the private Supabase Storage bucket and copied back before each ingest. `INGEST_ON_STARTUP` re-runs the incremental ingest on boot, which only embeds chunks that changed.
+- Gemini notes:
+  - `gemini-2.5-flash` is not available to new API keys.
+  - Gemini 3+ models need `thinkingLevel` (`GEMINI_THINKING_LEVEL`, default `low`), not `thinkingBudget`.
+  - 429/503 "high demand" responses are retried twice before the visitor sees a "busy" message.
+- Keep-awake (optional): an external cron (e.g. cron-job.org) calling `https://adarsh-portfolio-api-eu.onrender.com/api/health` every 10 minutes avoids the cold start.
+- Alternative: `deploy/vps/` has a systemd + Caddy setup for any small Linux VPS.
 
 Scaling note: the rate limiter, conversation cache, admin-session revocation list and ingest job state are **in-memory, per process**. Run one API instance, or move them to Redis.
 
