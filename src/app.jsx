@@ -72,7 +72,7 @@ function BuildSwarm({ hidden }) {
   const canvasRef = useRef(null);
   const swarm = useRef(null);
   const built = useRef(false);
-  // The loader and blueprint rulers only play on a fresh load at the top of the page.
+  // The loader and blueprint intro only play on a fresh load at the top of the page.
   const [loading, setLoading] = useState(() => enabled && !location.hash && scrollY < 10);
   React.useLayoutEffect(() => {
     if (!enabled) { setLoading(false); return; }

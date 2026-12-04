@@ -107,7 +107,6 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
   let rulers = 0;
   let introDoneAt = intro ? 0 : start;
   const reel = document.querySelector('.contact-reel');
-  const guideX = () => document.querySelector('.hero-top')?.getBoundingClientRect().left ?? 40;
 
   function reveal(atom, dur) {
     const el = atom.el;
@@ -315,22 +314,6 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
     }
   }
 
-  function drawRulers(al) {
-    ctx.save();
-    ctx.globalAlpha = al;
-    ctx.fillStyle = 'rgba(18,96,210,.92)';
-    ctx.fillRect(0, 0, W, 15); ctx.fillRect(0, 15, 15, H);
-    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.beginPath();
-    for (let x = 20; x < W; x += 10) { const t = x % 100 === 0 ? 9 : x % 50 === 0 ? 6 : 3; ctx.moveTo(x + 0.5, 15); ctx.lineTo(x + 0.5, 15 - t); }
-    for (let y = 20; y < H; y += 10) { const t = y % 100 === 0 ? 9 : y % 50 === 0 ? 6 : 3; ctx.moveTo(15, y + 0.5); ctx.lineTo(15 - t, y + 0.5); }
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '8px ui-monospace, monospace';
-    for (let x = 100; x < W; x += 100) ctx.fillText(String(x), x + 2, 8);
-    const gx = Math.round(guideX()) + 0.5;
-    ctx.strokeStyle = 'rgba(227,43,60,.85)'; ctx.beginPath(); ctx.moveTo(gx, 15); ctx.lineTo(gx, H); ctx.stroke();
-    ctx.restore();
-  }
-
   let raf = 0;
   const frame = t => {
     now = t;
@@ -362,7 +345,6 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    if (rulers > 0) drawRulers(rulers);
     live.forEach(atom => {
       if (atom.state === 'done') {
         atom.alpha = 1 - (now - atom.fadeT) / 350;
