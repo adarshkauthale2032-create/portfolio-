@@ -66,3 +66,19 @@ html[data-motion="off"] .bw-pending{opacity:1!important}
 .resume-link svg{color:var(--red)}
 @media(max-width:600px){.resume-link{grid-column:2;grid-row:5;width:auto;align-self:start;justify-content:center;gap:11px;padding:11px 12px;min-height:44px;font-size:10px;margin-top:8px}.hero-location{grid-row:6}}
 @media(max-width:370px){.resume-link{font-size:9px;padding:10px 8px;gap:8px}}
+
+/* Tech stack: icon + name; every icon pulses continuously with a soft neon glow in its own colour, the name stays still */
+.brand-logo{gap:11px}
+.brand-logo>img.brand-icon{width:34px;height:34px;flex-shrink:0;opacity:.85;filter:grayscale(.6) drop-shadow(0 0 0 transparent);transform:none;animation:brand-neon 2.8s ease-in-out infinite;animation-delay:calc(var(--i,0) * -.23s)}
+@keyframes brand-neon{0%,100%{opacity:.8;filter:grayscale(.6) drop-shadow(0 0 0 transparent)}50%{opacity:1;filter:grayscale(0) drop-shadow(0 0 7px var(--c,#e32b3c))}}
+.brand-name{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#f2efeb;opacity:.7;white-space:nowrap;letter-spacing:0}
+.brand-logo:hover>.brand-name{opacity:1}
+.brand-full-grid>.brand-logo{flex-direction:row;justify-content:flex-start;padding-left:6px}
+.brand-full-grid>.brand-logo>.brand-name{font-size:14px;color:#f2efeb;text-align:left}
+@media(max-width:800px){.brand-logo>img.brand-icon{width:28px;height:28px}.brand-name{font-size:14px}}
+@media(max-width:600px){.brand-logo>img.brand-icon{width:24px;height:24px}.brand-name{font-size:12px}.brand-logo{gap:8px}.brand-full-grid>.brand-logo>.brand-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.brand-logo>img.brand-icon{animation:none;filter:none;opacity:1}}
+[data-motion=off] .brand-logo>img.brand-icon{animation:none;filter:none;opacity:1}
+.brand-set>.brand-logo{width:auto}
+.brand-full-grid>.brand-logo{height:64px}
+@media(max-width:600px){.brand-full-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-full-grid>.brand-logo{height:52px}.brand-full-grid>.brand-logo>.brand-name{font-size:12px}}
