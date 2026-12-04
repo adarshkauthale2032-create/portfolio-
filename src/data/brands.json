@@ -1,90 +1,112 @@
 [
   {
     "file": "react.svg",
-    "name": "React"
+    "name": "React",
+    "color": "#61DAFB"
   },
   {
     "file": "typescript.svg",
-    "name": "TypeScript"
+    "name": "TypeScript",
+    "color": "#3178C6"
   },
   {
     "file": "javascript.svg",
-    "name": "JavaScript"
+    "name": "JavaScript",
+    "color": "#F7DF1E"
   },
   {
     "file": "nodedotjs.svg",
-    "name": "Node.js"
+    "name": "Node.js",
+    "color": "#5FA04E"
   },
   {
     "file": "express.svg",
-    "name": "Express"
+    "name": "Express",
+    "color": "#f2efeb"
   },
   {
     "file": "mongodb.svg",
-    "name": "MongoDB"
+    "name": "MongoDB",
+    "color": "#47A248"
   },
   {
     "file": "postgresql.svg",
-    "name": "PostgreSQL"
+    "name": "PostgreSQL",
+    "color": "#4169E1"
   },
   {
     "file": "mysql.svg",
-    "name": "MySQL"
+    "name": "MySQL",
+    "color": "#4479A1"
   },
   {
     "file": "redis.svg",
-    "name": "Redis"
+    "name": "Redis",
+    "color": "#FF4438"
   },
   {
     "file": "valkey.svg",
-    "name": "Valkey"
+    "name": "Valkey",
+    "color": "#6983FF"
   },
   {
     "file": "supabase.svg",
-    "name": "Supabase"
+    "name": "Supabase",
+    "color": "#3FCF8E"
   },
   {
     "file": "pgvector.svg",
-    "name": "pgvector"
+    "name": "pgvector",
+    "color": "#4169E1"
   },
   {
     "file": "docker.svg",
-    "name": "Docker"
+    "name": "Docker",
+    "color": "#2496ED"
   },
   {
     "file": "graphql.svg",
-    "name": "GraphQL"
+    "name": "GraphQL",
+    "color": "#f2efeb"
   },
   {
     "file": "tailwindcss.svg",
-    "name": "Tailwind CSS"
+    "name": "Tailwind CSS",
+    "color": "#06B6D4"
   },
   {
     "file": "git.svg",
-    "name": "Git"
+    "name": "Git",
+    "color": "#F05032"
   },
   {
     "file": "amazonwebservices.svg",
-    "name": "AWS"
+    "name": "AWS",
+    "color": "#f2efeb"
   },
   {
     "file": "python.svg",
-    "name": "Python"
+    "name": "Python",
+    "color": "#3776AB"
   },
   {
     "file": "amazonbedrock.svg",
-    "name": "Amazon Bedrock"
+    "name": "Amazon Bedrock",
+    "color": "#FF9900"
   },
   {
     "file": "langchain.svg",
-    "name": "LangChain"
+    "name": "LangChain",
+    "color": "#7FC8FF"
   },
   {
     "file": "langgraph.svg",
-    "name": "LangGraph"
+    "name": "LangGraph",
+    "color": "#7FC8FF"
   },
   {
     "file": "mcp.svg",
-    "name": "MCP"
+    "name": "MCP",
+    "color": "#f2efeb"
   }
 ]
