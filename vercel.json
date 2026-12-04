@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/feed-data", "destination": "/dashboard#knowledge", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/dashboard(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

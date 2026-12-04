@@ -1,1198 +1,181 @@
 [
   {
-    "type": "youtube",
-    "title": "VFX SHOWREEL V1",
-    "description": "Kompilasi karya VFX dan Compositing versi pertama.",
-    "media": "wgGEoeSLR3g",
-    "role": "VFX Artist",
-    "year": "2023",
-    "category": "VFX",
-    "image": "https://img.youtube.com/vi/wgGEoeSLR3g/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "VFX SHOWREEL V2",
-    "description": "Kompilasi karya VFX dan CGI terbaru.",
-    "media": "Lv5rUKFkJbQ",
-    "role": "VFX Artist",
-    "year": "2024",
-    "category": "VFX",
-    "image": "https://img.youtube.com/vi/Lv5rUKFkJbQ/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "BREAKDOWN: PEMUKIMAN SETAN",
-    "description": "Proses dan breakdown efek visual untuk proyek horor Pemukiman Setan.",
-    "media": "6vcyteFW-2I",
-    "role": "Compositor",
-    "year": "2024",
-    "category": "VFX",
-    "image": "https://img.youtube.com/vi/6vcyteFW-2I/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "BREAKDOWN: MONSTER",
-    "description": "Langkah-langkah integrasi dan kompositing 3D monster ke dalam live-action footage.",
-    "media": "XILL0eFaDHg",
-    "role": "VFX Generalist",
-    "year": "2024",
-    "category": "VFX",
-    "image": "https://img.youtube.com/vi/XILL0eFaDHg/hqdefault.jpg"
-  },
-  {
-    "type": "drive",
-    "title": "ENDING DOSA TURUNAN",
-    "description": "Scene penutup dan kompositing akhir untuk film pendek Dosa Turunan.",
-    "media": "1rEmp_6nS8ZPmi2A7rk9cfRY-GyTfJqW4",
-    "role": "Editor & Compositor",
-    "year": "2024",
-    "category": "VFX",
-    "image": "https://drive.google.com/thumbnail?id=1rEmp_6nS8ZPmi2A7rk9cfRY-GyTfJqW4&sz=w1000"
-  },
-  {
-    "type": "youtube",
-    "title": "INDRAMAYU – FORGOTTEN LAND",
-    "description": "Cinematic exploration of the forgotten lands of Indramayu.",
-    "media": "-xeDt_6XxJg",
-    "role": "Lead Editor",
-    "year": "2024",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/-xeDt_6XxJg/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "PROKLAMASI",
-    "description": "Short film drama sejarah tentang peristiwa Rengasdengklok.",
-    "media": "rfRnIAlNcvg",
-    "role": "Lead Editor",
-    "year": "2023",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/rfRnIAlNcvg/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "JUNI - SHORTMOVIE",
-    "description": "Proyek film pendek drama emosional.",
-    "media": "WX4Ju2Ja6lA",
-    "role": "Editor & Colorist",
-    "year": "2023",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/WX4Ju2Ja6lA/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "SUWUNG - TRAILER",
-    "description": "Trailer film pendek bergenre horor misterius.",
-    "media": "4iOvfP2j-qo",
-    "role": "Film, Editing, Acting, VFX & CGI",
+    "title": "ShipFast Commerce",
+    "category": "Full-Stack",
     "year": "2026",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/4iOvfP2j-qo/hqdefault.jpg"
+    "role": "Full-Stack Developer",
+    "stack": [
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Stripe",
+      "Docker"
+    ],
+    "description": "Multi-vendor e-commerce platform with product search, cart, Stripe checkout and an admin console. Server-rendered storefront tuned for Core Web Vitals.",
+    "featured": true,
+    "type": "website",
+    "image": "./Asset/img/projects/shipfast-commerce.svg"
   },
   {
-    "type": "youtube",
-    "title": "TEASER MOVIE EVENT INDRAMAYU",
-    "description": "Teaser sinematik untuk event film di Indramayu.",
-    "media": "Yk5eKsjo014",
-    "role": "Film, Editing, Acting, VFX & CGI",
-    "year": "2026",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/Yk5eKsjo014/hqdefault.jpg"
+    "title": "PulseBoard Analytics",
+    "category": "Frontend",
+    "year": "2025",
+    "role": "Frontend Developer",
+    "stack": [
+      "React",
+      "TypeScript",
+      "WebSockets",
+      "Recharts"
+    ],
+    "description": "Real-time analytics dashboard streaming live metrics over WebSockets, with drill-down charts, saved views and role-based access.",
+    "featured": true,
+    "type": "website",
+    "image": "./Asset/img/projects/pulseboard-analytics.svg"
   },
   {
-    "type": "youtube",
-    "title": "PEKA - MOVIE",
-    "description": "Proyek penyuntingan film PEKA.",
-    "media": "Po7iPDfMFa0",
-    "role": "Lead Editor",
-    "year": "2022",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/Po7iPDfMFa0/hqdefault.jpg"
+    "title": "OrderFlow Microservices",
+    "category": "Backend",
+    "year": "2025",
+    "role": "Backend Developer",
+    "stack": [
+      "Node.js",
+      "Kafka",
+      "MongoDB",
+      "Docker",
+      "Kubernetes"
+    ],
+    "description": "Event-driven order processing split into independent services for orders, payments and inventory, with retries, idempotency keys and tracing.",
+    "featured": true,
+    "type": "website",
+    "image": "./Asset/img/projects/orderflow-microservices.svg"
   },
   {
-    "type": "youtube",
-    "title": "BULLYING - ILM",
-    "description": "Iklan Layanan Masyarakat edukatif sekolah untuk mencegah bullying.",
-    "media": "1Avk8cpuxtw",
-    "role": "Director & Editor",
+    "title": "HireTrack ATS",
+    "category": "Full-Stack",
+    "year": "2025",
+    "role": "Full-Stack Developer",
+    "stack": [
+      "React",
+      "Express",
+      "MySQL",
+      "AWS S3"
+    ],
+    "description": "Applicant tracking system with a drag-and-drop hiring pipeline, interview scheduling, resume parsing and email notifications.",
+    "type": "website",
+    "image": "./Asset/img/projects/hiretrack-ats.svg"
+  },
+  {
+    "title": "AuthKit SSO",
+    "category": "Backend",
+    "year": "2025",
+    "role": "Backend Developer",
+    "stack": [
+      "Node.js",
+      "OAuth 2.0",
+      "JWT",
+      "Redis"
+    ],
+    "description": "Single sign-on service supporting OAuth 2.0, refresh-token rotation, rate limiting and audit logs, shared by several internal apps.",
+    "type": "website",
+    "image": "./Asset/img/projects/authkit-sso.svg"
+  },
+  {
+    "title": "FinTrack Mobile",
+    "category": "Mobile",
+    "year": "2024",
+    "role": "Mobile Developer",
+    "stack": [
+      "React Native",
+      "Expo",
+      "Firebase"
+    ],
+    "description": "Personal expense tracker with offline-first sync, recurring budgets and monthly spending insights.",
+    "type": "website",
+    "image": "./Asset/img/projects/fintrack-mobile.svg"
+  },
+  {
+    "title": "Inventory Admin Panel",
+    "category": "Frontend",
+    "year": "2024",
+    "role": "Frontend Developer",
+    "stack": [
+      "React",
+      "Redux Toolkit",
+      "Tailwind CSS"
+    ],
+    "description": "Admin panel for stock management with bulk edits, CSV import/export, virtualised tables and granular permissions.",
+    "type": "website",
+    "image": "./Asset/img/projects/inventory-admin-panel.svg"
+  },
+  {
+    "title": "Realtime Team Chat",
+    "category": "Full-Stack",
+    "year": "2024",
+    "role": "Full-Stack Developer",
+    "stack": [
+      "Socket.io",
+      "Node.js",
+      "MongoDB",
+      "React"
+    ],
+    "description": "Team chat with channels, typing indicators, read receipts, file sharing and push notifications.",
+    "type": "website",
+    "image": "./Asset/img/projects/realtime-team-chat.svg"
+  },
+  {
+    "title": "CI/CD Pipeline Toolkit",
+    "category": "DevOps",
+    "year": "2024",
+    "role": "DevOps",
+    "stack": [
+      "GitHub Actions",
+      "Docker",
+      "AWS"
+    ],
+    "description": "Reusable pipeline templates for lint, test, build and zero-downtime deploys, cutting release time from hours to minutes.",
+    "type": "website",
+    "image": "./Asset/img/projects/ci-cd-pipeline-toolkit.svg"
+  },
+  {
+    "title": "URL Shortener API",
+    "category": "Backend",
     "year": "2023",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/1Avk8cpuxtw/hqdefault.jpg"
+    "role": "Backend Developer",
+    "stack": [
+      "Express",
+      "Redis",
+      "PostgreSQL"
+    ],
+    "description": "High-throughput link shortener with custom aliases, click analytics and Redis caching on the redirect path.",
+    "type": "website",
+    "image": "./Asset/img/projects/url-shortener-api.svg"
   },
   {
-    "type": "youtube",
-    "title": "CERMIN - HORROR",
-    "description": "Short film horor psikologis berfokus pada visual efek cermin.",
-    "media": "-WHtnDVKKu4",
-    "role": "VFX & Editor",
-    "year": "2024",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/-WHtnDVKKu4/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "HUTAN PEMBUNUH",
-    "description": "Film horor suspense dengan color grading cinematic di hutan gelap.",
-    "media": "Mx7UcSYrf_g",
-    "role": "Compositor",
+    "title": "DevNotes Markdown Editor",
+    "category": "Open Source",
     "year": "2023",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/Mx7UcSYrf_g/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "PAHLAWAN LANGIT",
-    "description": "Proyek VFX action bertema pahlawan super lokal Indonesia.",
-    "media": "eiy-AzVXrpE",
-    "role": "VFX Generalist",
-    "year": "2022",
-    "category": "Film",
-    "image": "https://img.youtube.com/vi/eiy-AzVXrpE/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 01",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "nXoWapcdgas",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/nXoWapcdgas/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 02",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "vuiULJa7BCU",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/vuiULJa7BCU/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 03",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "1skBERejXdE",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/1skBERejXdE/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 04",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "cDVjBwW8y7w",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/cDVjBwW8y7w/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 05",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "9HehnP1n8Yw",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/9HehnP1n8Yw/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Visual 06",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "BBKhKJYPrmY",
-    "role": "",
-    "year": "",
-    "category": "Visual",
-    "image": "https://img.youtube.com/vi/BBKhKJYPrmY/hqdefault.jpg"
-  },
-  {
-    "type": "render",
-    "title": "CYBERPUNK ENVIRONMENT",
-    "year": "2025",
-    "role": "3D Artist, Lighting, Rendering",
-    "description": "Eksplorasi visual environment cyberpunk. Menggunakan pendekatan lighting neon yang dramatis dan komposisi scene yang detail untuk menghasilkan ambience kota masa depan yang ditinggalkan.",
-    "renders": [
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772850523/Untitled_rbleby.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772850529/0001_a4n9pw.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772850519/0001-2_qs9nah.jpg"
-      }
+    "role": "Maintainer",
+    "stack": [
+      "TypeScript",
+      "CodeMirror",
+      "Vite"
     ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772850519/0001-2_qs9nah.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "youtube",
-    "title": "WHISPER HORROR",
-    "description": "A chilling horror animation short showcasing 3D environments and VFX.",
-    "media": "8-FZ40ov7S0",
-    "role": "VFX Artist & 3D Generalist",
-    "year": "2025",
-    "category": "3D",
-    "image": "https://img.youtube.com/vi/8-FZ40ov7S0/hqdefault.jpg"
-  },
-  {
-    "type": "render",
-    "title": "Dark Horror Scene 01",
-    "year": "2025",
-    "role": "3D Artist & Compositing",
-    "description": "Visual efek bertema dark horror cinematic yang berfokus pada atmosfer gelap dan misterius. Shot ini menggabungkan compositing, lighting enhancement, dan color grading untuk menciptakan nuansa horor yang dramatis dan sinematik.",
-    "renders": [
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855455/V01_xpuvzi.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855494/v005_zdb6vt.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855526/v005_e6wfvi.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855526/v005_e6wfvi.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Dark Horror Scene 02",
-    "year": "2025",
-    "role": "3D Artist & Compositing",
-    "description": "Sequence VFX dengan pendekatan dark cinematic horror tone. Menggunakan compositing multilayer, render integration, serta grading untuk memperkuat suasana menegangkan dan atmosfer horor yang lebih dalam.",
-    "renders": [
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855452/V03_akeijf.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855495/v012_tk0sgz.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855527/v012_ga3m64.jpg"
-      },
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855456/V02_a1kmxf.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855499/v011_yir8h8.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855529/v011_laqcow.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855527/v012_ga3m64.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Dark Horror Scene 03",
-    "year": "2025",
-    "role": "3D Artist & Compositing",
-    "description": "Eksperimen visual horor dengan pendekatan moody cinematic lighting dan compositing yang menonjolkan elemen atmosfer, depth, dan nuansa supernatural.",
-    "renders": [
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855449/V05_z7dkzf.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855498/v014_z5gtfo.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855528/Untitled12_20251122060659_naff9q.jpg"
-      },
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855448/V04_jqqvpe.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855498/v013_d9gttz.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855524/Untitled12_20251122051624_djfjuo.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772855528/Untitled12_20251122060659_naff9q.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Stranger Things",
-    "year": "2025",
-    "role": "Lighting & Compositing",
-    "description": "Rekreasi adegan bergaya Stranger Things menggunakan teknik lighting sinematik, atmosfer gelap, dan compositing visual. Project ini berfokus pada cinematic lighting, mood recreation, compositing, dan color grading.",
-    "renders": [
-      {
-        "drive": "https://drive.google.com/file/d/1I1_O8-d7DRKhlG908qPV9Joh0rGlkQaR/preview"
-      },
-      {
-        "video": "pPm7snvI6Wo"
-      }
-    ],
-    "image": "https://img.youtube.com/vi/pPm7snvI6Wo/hqdefault.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Kelas Horror Lighting Scene",
-    "year": "2025",
-    "role": "Lighting & Compositing",
-    "description": "Eksperimen lighting dan compositing pada scene ruang kelas untuk menciptakan atmosfer horror cinematic. Fokus utama pada pengaturan lighting, rendering pass, serta color grading untuk menghasilkan mood yang lebih dramatis.",
-    "renders": [
-      {
-        "layout": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865434/Cuplikan_layar_2025-11-26_145631_dhah0e.png",
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865446/kelas_v005_rtfzjh.png",
-        "lighting": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865444/kelas_v006_ze4oet.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865443/kelas_v001_corxrt.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865434/kelas_v002_socssg.jpg"
-      },
-      {
-        "layout": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865434/Cuplikan_layar_2025-11-26_145631_dhah0e.png",
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865442/kelas_v004_oy2qjo.png",
-        "lighting": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865440/kelas_v007_dtlpzj.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865447/kelas_v003_at4pmw.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865434/kelas_v003_ioxray.jpg",
-        "noBeforeAfter": true
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865434/kelas_v002_socssg.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Unreal River Environment",
-    "year": "2024",
-    "role": "Unreal Engine Artist",
-    "description": "Environment scene yang dibuat menggunakan Unreal Engine, menampilkan landscape sungai dengan pencahayaan natural dan atmosfer realistis. Fokus pada environment composition, lighting, dan rendering cinematic.",
-    "renders": [
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865821/20240901_021956_vebfeu.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865818/20240901_022155_bwecad.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865821/20240901_021956_vebfeu.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "LANDSCAPE",
-    "year": "2025",
-    "role": "3D Artist",
-    "description": "Gallery yang menampilkan 8 hasil render 3D dari environment landscape.",
-    "renders": [
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903358/HighresScreenshot00001_vamwrq.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903357/HighresScreenshot00002_zrti4d.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903356/HighresScreenshot00004_h7aqst.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903354/HighresScreenshot00008_u2mxap.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903353/HighresScreenshot00007_cqrkkt.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903352/HighresScreenshot00006_keh5er.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903349/HighresScreenshot00003_ootopf.jpg"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903348/HighresScreenshot00005_npnoye.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772903358/HighresScreenshot00001_vamwrq.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "youtube",
-    "title": "WADADA BANGG",
-    "description": "Eksperimen visual pendek dengan pendekatan stylized cinematic shot. Video ini menampilkan komposisi scene dinamis dengan fokus pada mood, atmosfer, dan gaya visual yang kuat.",
-    "media": "D50bUAkzFXI",
-    "role": "Director & Editor",
-    "year": "2025",
-    "category": "3D",
-    "image": "https://img.youtube.com/vi/D50bUAkzFXI/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Night Road Environment",
-    "description": "Environment scene bertema night cinematic road yang menonjolkan pencahayaan malam, atmosfer kabut, dan mood sinematik. Fokus utama pada environment lighting, mood composition, dan cinematic atmosphere.",
-    "media": "8oggvkBXxvI",
-    "role": "Environment Artist",
-    "year": "2025",
-    "category": "3D",
-    "image": "https://img.youtube.com/vi/8oggvkBXxvI/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Night Road Environment",
-    "description": "Environment scene bertema night cinematic road yang menonjolkan pencahayaan malam, atmosfer kabut, dan mood sinematik. Fokus utama pada environment lighting, mood composition, dan cinematic atmosphere.",
-    "media": "u97-QQaaX4k",
-    "role": "Environment Artist",
-    "year": "2025",
-    "category": "3D",
-    "image": "https://img.youtube.com/vi/u97-QQaaX4k/hqdefault.jpg"
-  },
-  {
-    "type": "render",
-    "title": "Nightmare",
-    "year": "2024",
-    "role": "Visual Artist",
-    "description": "Eksperimen visual dengan nuansa dark surreal horror yang menggabungkan elemen motion dan imagery untuk menciptakan atmosfer mimpi buruk yang intens.",
-    "renders": [
-      {
-        "video": "vz83YqcdGvQ"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865667/IMG_20240818_184949_265_o5yhjg.webp"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865667/IMG_20240818_184949_303_gn5tmn.webp"
-      },
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865667/IMG_20240818_184949_325_y3ugkp.webp"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865667/IMG_20240818_184949_265_o5yhjg.webp",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Abandoned City",
-    "year": "2025",
-    "role": "3D Artist",
-    "description": "Environment render bertema post-apocalyptic abandoned city dengan nuansa sunyi dan atmosfer kehancuran. Fokus pada environment composition, lighting mood, dan cinematic render.",
-    "renders": [
-      {
-        "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865957/APOCALIPSE_rpuj1e.jpg"
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865957/APOCALIPSE_rpuj1e.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "render",
-    "title": "Samurai Cinematic Shot",
-    "year": "2025",
-    "role": "Lighting & Colorist",
-    "description": "Eksperimen visual bertema samurai cinematic portrait dengan fokus pada pencahayaan dramatis dan color grading sinematik.",
-    "renders": [
-      {
-        "solid": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865920/SAMURAI1_orznky.png",
-        "material": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865920/SAMURAI1_orznky.png",
-        "final": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865705/1000125340-GnL_rbre6-transformed_q2n5lz.jpg",
-        "hideSolidMode": true
-      }
-    ],
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772865705/1000125340-GnL_rbre6-transformed_q2n5lz.jpg",
-    "category": "3D"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 01",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "XNcshL5v3nI",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/XNcshL5v3nI/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 02",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "LQnEiSns5cA",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/LQnEiSns5cA/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 03",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "fgMRqidwj9I",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/fgMRqidwj9I/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 04",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "ojMyszm1h0w",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/ojMyszm1h0w/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 05",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "LQvk0lMT5hk",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/LQvk0lMT5hk/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 06",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "6vqV0bspcbI",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/6vqV0bspcbI/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 07",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "SjKlB5SBARg",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/SjKlB5SBARg/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 08",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "aR9SBtWe5KM",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/aR9SBtWe5KM/hqdefault.jpg"
-  },
-  {
-    "type": "drive",
-    "title": "Commercial 09",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "1S61ovAIjEhX_gXuuqM7EsiVBPPhOXe4T",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://drive.google.com/thumbnail?id=1S61ovAIjEhX_gXuuqM7EsiVBPPhOXe4T&sz=w1000"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 10",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "Q4KUKDu_FQY",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/Q4KUKDu_FQY/hqdefault.jpg"
-  },
-  {
-    "type": "youtube",
-    "title": "Commercial 11",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "3wmJcRLqL5E",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://img.youtube.com/vi/3wmJcRLqL5E/hqdefault.jpg"
-  },
-  {
-    "type": "drive",
-    "title": "Commercial 12",
-    "description": "Karya dari arsip portfolio Renando.",
-    "media": "1FeHa9uhEU8rAdQn_GY1WDCfR_qd203bF",
-    "role": "",
-    "year": "",
-    "category": "Commercial",
-    "image": "https://drive.google.com/thumbnail?id=1FeHa9uhEU8rAdQn_GY1WDCfR_qd203bF&sz=w1000"
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 01",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/img_2_tpcsgy.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/img_2_tpcsgy.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 02",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970220/img_1_qklcr2.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970220/img_1_qklcr2.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 03",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970222/IMG_7218_fg9wn1.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970222/IMG_7218_fg9wn1.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 04",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/IMG_7255_par5z1.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/IMG_7255_par5z1.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 05",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_7237_cyvrf0.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_7237_cyvrf0.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 06",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970218/IMG_7302_jtlbhe.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970218/IMG_7302_jtlbhe.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 07",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970233/IMG_7331_awvwiu.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970233/IMG_7331_awvwiu.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 08",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970226/IMG_7272_bpt8y7.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970226/IMG_7272_bpt8y7.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 09",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/IMG_0070_twgwg9.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970221/IMG_0070_twgwg9.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 10",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_7209_syvahv.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_7209_syvahv.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 11",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970235/IMG_0217_olmxpi.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970235/IMG_0217_olmxpi.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 12",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_3301_oqd4sg.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970217/IMG_3301_oqd4sg.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 13",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970216/IMG_3345_x366by.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970216/IMG_3345_x366by.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 14",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970238/IMG_7325_w7d1eb.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970238/IMG_7325_w7d1eb.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 15",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970239/IMG_7386_mfymzz.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970239/IMG_7386_mfymzz.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 16",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970240/IMG_7385_z1oscg.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970240/IMG_7385_z1oscg.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 17",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970241/IMG_7339_qg7dyw.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1772970241/IMG_7339_qg7dyw.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 18",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773106778/P1170815_meonbz.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773106778/P1170815_meonbz.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Commercial photo 19",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773106784/P1170772_akc5vd.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773106784/P1170772_akc5vd.jpg",
-    "category": "Photography",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 01",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124573/DSC03085_1_kmrq3h.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124573/DSC03085_1_kmrq3h.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 02",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124574/DSC03096_1_ras3sk.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124574/DSC03096_1_ras3sk.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 03",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124578/DSC03080_dfuf0s.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124578/DSC03080_dfuf0s.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 04",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124837/DSC03276_lldyc0.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124837/DSC03276_lldyc0.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 05",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124610/DuingZLR-06_kjgkgc.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124610/DuingZLR-06_kjgkgc.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 06",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124600/DuingZLR-05_yssmoz.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124600/DuingZLR-05_yssmoz.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 07",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124608/DuingZLR-09_cgf2ij.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124608/DuingZLR-09_cgf2ij.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 08",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124607/IMG_9895_h1obvv.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124607/IMG_9895_h1obvv.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 09",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124594/IMG_9891_qfqtzk.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124594/IMG_9891_qfqtzk.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 10",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124596/1100026_p6ggtz.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124596/1100026_p6ggtz.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 11",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124596/PHRD2652_eohgke.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124596/PHRD2652_eohgke.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 12",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124577/P1150349_-376632220_1_xmvtqm.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124577/P1150349_-376632220_1_xmvtqm.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 13",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124570/P1150351_-355391237_w74lyu.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124570/P1150351_-355391237_w74lyu.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 14",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124574/P1150341_-384020388_sml8gq.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124574/P1150341_-384020388_sml8gq.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 15",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124581/P1150446_508100898_q4trke.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124581/P1150446_508100898_q4trke.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 16",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124575/P1150492_647552569_xk4i5j.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124575/P1150492_647552569_xk4i5j.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 17",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124591/PANA5188_236876096_jaudwt.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124591/PANA5188_236876096_jaudwt.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 18",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124580/PANA5193_260887642_1_n8804c.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124580/PANA5193_260887642_1_n8804c.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Visual experiment 19",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124589/P1110749_drftpi.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124589/P1110749_drftpi.jpg",
-    "category": "Visual",
-    "role": "Photographer & Editor",
-    "description": "Dari koleksi fotografi dan eksplorasi visual Renando."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 01",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123939/1_vbgcla.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123939/1_vbgcla.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 02",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123917/2_q7xea1.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123917/2_q7xea1.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 03",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123921/3_w3uss9.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123921/3_w3uss9.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 04",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123927/4_ijhizp.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123927/4_ijhizp.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 05",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/5_xvn9ot.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/5_xvn9ot.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 06",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124272/6_fuvubc.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124272/6_fuvubc.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 07",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123931/7_bdsioo.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123931/7_bdsioo.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 08",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123933/8_xvmysy.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123933/8_xvmysy.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 09",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123917/9_oagfnt.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123917/9_oagfnt.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 10",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123918/10_wmbugd.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123918/10_wmbugd.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 11",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124275/11_lsjfzg.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773124275/11_lsjfzg.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 12",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123918/12_t9ufcl.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123918/12_t9ufcl.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 13",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/13_eweqzv.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/13_eweqzv.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 14",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123942/14_aagedm.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123942/14_aagedm.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 15",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123923/15_uoj5g0.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123923/15_uoj5g0.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 16",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123924/16_q0igvv.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123924/16_q0igvv.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 17",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/17_ub4dnl.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123920/17_ub4dnl.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 18",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123927/18_ohtvnz.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123927/18_ohtvnz.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 19",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123922/19_egjz1c.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123922/19_egjz1c.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 20",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123923/20_gfilcp.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123923/20_gfilcp.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 21",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123925/21_mh96mj.jpg",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123925/21_mh96mj.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "image",
-    "title": "Manipulation 22",
-    "media": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123946/22_jasyex.png",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773123946/22_jasyex.png",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "drive",
-    "title": "Manipulation 23",
-    "media": "1JYq_PBxfRWXabG4RenQkCHBajm5JLh9x",
-    "image": "https://drive.google.com/thumbnail?id=1JYq_PBxfRWXabG4RenQkCHBajm5JLh9x&sz=w1920",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
-    "type": "youtube",
-    "title": "Manipulation 24",
-    "media": "ru4Rl4TdYmk",
-    "image": "https://img.youtube.com/vi/ru4Rl4TdYmk/maxresdefault.jpg",
-    "category": "Manipulation",
-    "role": "Digital Artist",
-    "description": "Eksplorasi digital imaging dan photo manipulation."
-  },
-  {
+    "description": "Open-source markdown editor with live preview, syntax highlighting, keyboard-first navigation and local-first storage.",
     "type": "website",
-    "title": "Link Tree Clone",
-    "media": "https://www.duingzcreative.site/renando",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773130664/reedem_code_mv0u0l.jpg",
-    "category": "Websites",
-    "role": "Developer",
-    "description": "Website dari portfolio Renando."
+    "image": "./Asset/img/projects/devnotes-markdown-editor.svg"
   },
   {
+    "title": "Portfolio Builder CLI",
+    "category": "Open Source",
+    "year": "2023",
+    "role": "Author",
+    "stack": [
+      "Node.js",
+      "Commander",
+      "Handlebars"
+    ],
+    "description": "Command-line tool that scaffolds a static developer portfolio from a single JSON file.",
     "type": "website",
-    "title": "Old Portfolio",
-    "media": "https://portofolio-4nr.pages.dev/",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773130665/old_porto_szld18.png",
-    "category": "Websites",
-    "role": "Developer",
-    "description": "Website dari portfolio Renando."
-  },
-  {
-    "type": "website",
-    "title": "Redeem Code Shop",
-    "media": "https://script.google.com/a/macros/egd1.my.id/s/AKfycbwqRWVWxf_uFHKESZ_n0kji0JZJWoQKs82f18EObe5bm_OeHd7qIbj7xdNcUim7YMfm/exec",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773130668/reedem_code_sgcngi.png",
-    "category": "Websites",
-    "role": "Developer",
-    "description": "Website dari portfolio Renando."
-  },
-  {
-    "type": "website",
-    "title": "Movie Event Registration",
-    "media": "https://movieeventindramayu2025.pages.dev/",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773130664/movie_event_registration_vymemp.png",
-    "category": "Websites",
-    "role": "Developer",
-    "description": "Website dari portfolio Renando."
-  },
-  {
-    "type": "website",
-    "title": "Duingz Creative",
-    "media": "https://www.duingzcreative.site/",
-    "image": "https://res.cloudinary.com/do76nqxfr/image/upload/v1773130660/duingz_ik0zdi.png",
-    "category": "Websites",
-    "role": "Developer",
-    "description": "Website dari portfolio Renando."
+    "image": "./Asset/img/projects/portfolio-builder-cli.svg"
   }
 ]

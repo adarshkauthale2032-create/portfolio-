@@ -1,0 +1,12 @@
+# Never upload the AI backend (secrets in .env, uploaded documents, virtualenv) or local-only files.
+ai-backend
+node_modules
+tests
+.git
+.env
+*.env
+.env*
+Prompt.md
+README.md
+live_preview.js
+Cover Page.png

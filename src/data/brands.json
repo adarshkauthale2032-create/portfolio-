@@ -1,74 +1,74 @@
 [
   {
-    "file": "Netflix.svg",
-    "name": "Netflix"
+    "file": "react.svg",
+    "name": "React"
   },
   {
-    "file": "magma.png",
-    "name": "Magma Entertainment"
+    "file": "nextdotjs.svg",
+    "name": "Next.js"
   },
   {
-    "file": "raincreation.png",
-    "name": "Rain Creation"
+    "file": "typescript.svg",
+    "name": "TypeScript"
   },
   {
-    "file": "Extrajoss.png",
-    "name": "Extra Joss"
+    "file": "javascript.svg",
+    "name": "JavaScript"
   },
   {
-    "file": "pemda.png",
-    "name": "PEMDA Indramayu"
+    "file": "nodedotjs.svg",
+    "name": "Node.js"
   },
   {
-    "file": "diskominfo.png",
-    "name": "Diskominfo Indramayu"
+    "file": "express.svg",
+    "name": "Express"
   },
   {
-    "file": "dpmptsp.png",
-    "name": "DPMPTSP Indramayu"
+    "file": "mongodb.svg",
+    "name": "MongoDB"
   },
   {
-    "file": "seven.png",
-    "name": "Seven Coffee"
+    "file": "postgresql.svg",
+    "name": "PostgreSQL"
   },
   {
-    "file": "SevenDragon.png",
-    "name": "Seven Dragon"
+    "file": "mysql.svg",
+    "name": "MySQL"
   },
   {
-    "file": "vianos.png",
-    "name": "Vianos Club"
+    "file": "redis.svg",
+    "name": "Redis"
   },
   {
-    "file": "jeta.png",
-    "name": "Jeta Indonesia"
+    "file": "docker.svg",
+    "name": "Docker"
   },
   {
-    "file": "hara.png",
-    "name": "Hara Hijab"
+    "file": "kubernetes.svg",
+    "name": "Kubernetes"
   },
   {
-    "file": "mbc.png",
-    "name": "MBC"
+    "file": "graphql.svg",
+    "name": "GraphQL"
   },
   {
-    "file": "Whatsin.png",
-    "name": "WhatsIn Indramayu"
+    "file": "tailwindcss.svg",
+    "name": "Tailwind CSS"
   },
   {
-    "file": "logogatsu.png",
-    "name": "SMK 1 Indramayu"
+    "file": "jest.svg",
+    "name": "Jest"
   },
   {
-    "file": "unwir.png",
-    "name": "Universitas Wiralodra"
+    "file": "git.svg",
+    "name": "Git"
   },
   {
-    "file": "sma2indramayu.png",
-    "name": "SMA 2 Indramayu"
+    "file": "amazonwebservices.svg",
+    "name": "AWS"
   },
   {
-    "file": "sma1seragen.png",
-    "name": "SMA 1 Seragen"
+    "file": "python.svg",
+    "name": "Python"
   }
 ]

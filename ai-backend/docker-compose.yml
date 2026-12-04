@@ -1,0 +1,21 @@
+# Production-style stack: Ollama + the API. Run from the repository root:
+#   docker compose -f ai-backend/docker-compose.yml up -d --build
+#   docker compose -f ai-backend/docker-compose.yml exec ollama ollama pull gemma3:4b
+#   docker compose -f ai-backend/docker-compose.yml exec ollama ollama pull nomic-embed-text
+#   docker compose -f ai-backend/docker-compose.yml exec api python -m ingest
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama:/root/.ollama]
+    restart: unless-stopped
+  api:
+    build: { context: .., dockerfile: ai-backend/Dockerfile }
+    env_file: .env
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      ENVIRONMENT: production
+    ports: ["127.0.0.1:8000:8000"]   # put a TLS reverse proxy (Caddy/Nginx) in front
+    depends_on: [ollama]
+    restart: unless-stopped
+volumes:
+  ollama: {}

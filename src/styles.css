@@ -6,4 +6,7 @@
 .swarm-loader{position:fixed;inset:0;z-index:290;background:var(--bg);display:grid;place-items:center;pointer-events:none}
 .swarm-loader span{font-size:46px;color:#2b2727;letter-spacing:.02em}
 .bw-pending{opacity:0!important}
+.dialog-stack{margin-top:16px}
 html[data-motion="off"] .bw-pending{opacity:1!important}
+/* The portrait photo is wider than the original cut-out; keep it clear of the stats column on phones. */
+@media (max-width:600px){.hero-portrait{left:0;width:calc(100% - 100px)}}

@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+httpx>=0.27
+pydantic-settings>=2.6
+llama-index-core>=0.12
+llama-index-embeddings-ollama>=0.5
+pypdf>=5
+python-multipart>=0.0.18

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "AWS Certified Cloud Practitioner",
+    "year": "2025",
+    "image": "./Asset/img/certs/aws-cloud-practitioner.svg"
+  },
+  {
+    "title": "Meta Front-End Developer",
+    "year": "2024",
+    "image": "./Asset/img/certs/meta-frontend.svg"
+  },
+  {
+    "title": "MongoDB Associate Developer",
+    "year": "2024",
+    "image": "./Asset/img/certs/mongodb-associate.svg"
+  },
+  {
+    "title": "Star Performer of the Quarter",
+    "year": "2026",
+    "image": "./Asset/img/certs/star-performer.svg"
+  }
+]

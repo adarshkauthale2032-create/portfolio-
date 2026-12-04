@@ -2,12 +2,13 @@
 // Every element is hidden until a cursor flies to it, drags out a blueprint box,
 // then types the text in or fades the media in. Drawn on one fixed canvas.
 
-const EASE_OUT = t => 1 - (1 - t) ** 3;
-const EASE_IN_OUT = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-const BLUE = '47,140,255';
+export const EASE_OUT = t => 1 - (1 - t) ** 3;
+export const EASE_IN = t => t ** 3;
+export const EASE_IN_OUT = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+export const BLUE = '47,140,255';
 const ARROW = 'M3 2L3 21.5L8.2 16.6L11.8 24.6L15.3 23.1L11.8 15.2L18.8 15.2Z';
-const PALETTE = [
+export const PALETTE = [
   ['#ffffff', '#7de3e1', '#1f7f8a'],
   ['#ffffff', '#f4a9bb', '#9c3f5a'],
   ['#ffffff', '#bba9f5', '#4f40a0'],
@@ -30,7 +31,7 @@ const ATOMS = [
 const TEXT = 'h1, h2, h3, h4, p, blockquote, .hero-title, .eyebrow, .desktop-nav a, .wordmark, .hero-top > span, .text-link, .recognition-list-head, .comparison-caption, .header-contact, .motion-toggle, .hero-location';
 const MEDIA = '.hero-portrait, .project-card, .comparison-stage, .contact-reel, .quote-panel, .brand-logo, .software-row';
 
-function sprite([hi, mid, lo], scale) {
+export function sprite([hi, mid, lo], scale) {
   const c = document.createElement('canvas');
   c.width = 26 * scale; c.height = 30 * scale;
   const g = c.getContext('2d');
@@ -74,13 +75,15 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
     const a = {
       x: flock ? W + 40 + Math.random() * 160 : -40 - Math.random() * 160,
       y: flock ? H * (0.15 + Math.random() * 0.25) : H * (0.65 + Math.random() * 0.25),
-      px: 0, py: 0, sprite: sprites[i % sprites.length], shape: 'arrow', trail: [], tween: null, job: null, next: 0,
+      px: 0, py: 0, sprite: sprites[i % sprites.length], shape: 'arrow', trail: [], tween: null, job: null,
       orbit: 18 + Math.random() * 30, phase: Math.random() * Math.PI * 2,
+      // vis: 'in' (on screen), 'leaving' (vanish animation) or 'gone' (parked off screen)
+      vis: intro ? 'in' : 'gone', visT0: start, vf: intro ? 1 : 0, idleSince: 0, stagger: Math.random() * 450,
     };
     a.px = a.x; a.py = a.y;
+    if (!intro) return a;
     const cx = flock ? W * 0.62 : W * 0.44, cy = flock ? H * 0.42 : H * 0.6;
     go(a, { x: cx + (Math.random() - 0.5) * 140, y: cy + (Math.random() - 0.5) * 90 }, 850 + Math.random() * 350, EASE_IN_OUT);
-    a.next = now + 1300;
     return a;
   });
 
@@ -122,7 +125,37 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
     atom.fadeT = now;
   }
 
+  // A point just outside the viewport edge closest to (x, y).
+  function offscreen(x, y, spread = 0) {
+    const edges = [[x, 'l'], [W - x, 'r'], [y, 't'], [H - y, 'b']].sort((p, q) => p[0] - q[0]);
+    const jitter = (Math.random() - 0.5) * spread;
+    switch (edges[0][1]) {
+      case 'l': return { x: -50, y: clamp(y + jitter, 0, H) };
+      case 'r': return { x: W + 50, y: clamp(y + jitter, 0, H) };
+      case 't': return { x: clamp(x + jitter, 0, W), y: -50 };
+      default: return { x: clamp(x + jitter, 0, W), y: H + 50 };
+    }
+  }
+  // Vanish: shrink, fade and fly out through the nearest edge.
+  function leave(a) {
+    a.vis = 'leaving'; a.visT0 = now; a.shape = 'arrow';
+    go(a, offscreen(a.x, a.y, 160), 650, EASE_IN);
+  }
+  // Come back: fly in from the edge nearest the work, growing and fading in.
+  function summon(a, tx, ty) {
+    if (a.vis === 'in') return;
+    if (a.vis === 'gone') {
+      const p = offscreen(tx, ty, 240);
+      a.x = a.px = p.x; a.y = a.py = p.y; a.trail = [];
+      a.visT0 = now;
+    } else a.visT0 = now - 450 * a.vf;
+    a.vis = 'in';
+  }
+
   function startJob(agent, atom, dist) {
+    const r0 = atom.el.getBoundingClientRect();
+    summon(agent, r0.left, r0.top);
+    agent.idleSince = 0;
     atom.state = 'active';
     live.add(atom);
     agent.job = { atom, step: 'fly', t0: now, dur: clamp(dist * 0.9, 260, 700) };
@@ -156,7 +189,7 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
         a.x = j.fx + (r.left + r.width * 0.5 - j.fx) * e; a.y = j.fy + (r.top + r.height * 0.55 - j.fy) * e;
         atom.fill = 1 - p;
       }
-      if (p === 1) { finish(atom); a.job = null; a.shape = 'arrow'; a.next = now + 150 + Math.random() * 450; }
+      if (p === 1) { finish(atom); a.job = null; a.shape = 'arrow'; }
     }
   }
 
@@ -191,38 +224,45 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
       let best = 0, bestD = Infinity;
       free.forEach((a, k) => { const d = (a.x - r.left) ** 2 + (a.y - r.top) ** 2; if (d < bestD) { bestD = d; best = k; } });
       queue.splice(i--, 1);
-      startJob(free.splice(best, 1)[0], atom, Math.sqrt(bestD));
+      const agent = free.splice(best, 1)[0];
+      if (agent.vis === 'gone') bestD = Math.min(bestD, 400 ** 2);
+      startJob(agent, atom, Math.sqrt(bestD));
     }
   }
 
+  // Finale: once per visit, the flock circles the featured card, then leaves.
+  let orbitUntil = 0, orbitPlayed = false;
+  const reelVisible = () => { const rr = reel?.getBoundingClientRect(); return rr && rr.top < H * 0.75 && rr.bottom > H * 0.25 ? rr : null; };
+
   function idle(a, i) {
-    const rr = reel?.getBoundingClientRect();
-    if (rr && !pendingInView && rr.top < H * 0.75 && rr.bottom > H * 0.25) {
-      // Final scene: the flock circles the showreel card.
+    const rr = now < orbitUntil && reelVisible();
+    if (rr) {
       const ang = now / 1300 + (i / agents.length) * Math.PI * 2;
       const tx = rr.left + rr.width / 2 + Math.cos(ang) * (rr.width / 2 + a.orbit);
       const ty = rr.top + rr.height / 2 + Math.sin(ang * 1.3) * (rr.height / 2 + a.orbit);
+      summon(a, tx, ty);
       a.tween = null;
       a.x += (tx - a.x) * 0.06; a.y += (ty - a.y) * 0.06;
+      a.idleSince = now;
       return;
     }
-    if (!a.tween && now > a.next) {
-      const dur = 1400 + Math.random() * 1400;
-      go(a, { x: W * (0.12 + Math.random() * 0.76), y: H * (0.15 + Math.random() * 0.75) }, dur, EASE_IN_OUT);
-      a.next = now + dur + Math.random() * 900;
-    }
+    // Nothing left to build on screen: vanish after a short, staggered pause.
+    if (a.vis !== 'in') return;
+    a.idleSince ||= now;
+    if (now - a.idleSince > 350 + a.stagger) leave(a);
   }
 
   function drawSprite(a, x, y, alpha, tilt) {
     ctx.save();
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = alpha * a.vf;
     ctx.translate(x, y);
     ctx.transform(1 - Math.abs(tilt) * 0.35, tilt * 0.18, 0, 1, 0, 0);
-    ctx.scale(size, size);
+    ctx.scale(size * (0.35 + 0.65 * a.vf), size * (0.35 + 0.65 * a.vf));
     ctx.drawImage(a.sprite, -3, -2, 26, 30);
     ctx.restore();
   }
   function drawAgent(a) {
+    if (a.vis === 'gone') return;
     const tilt = clamp((a.x - a.px) / 18, -1, 1);
     const speed = Math.hypot(a.x - a.px, a.y - a.py);
     const bob = Math.sin(now / 600 + a.phase) * 1.5;
@@ -232,6 +272,7 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
       return;
     }
     ctx.save();
+    ctx.globalAlpha = a.vf;
     ctx.translate(a.x, a.y);
     ctx.lineCap = 'round';
     const lines = a.shape === 'cross'
@@ -299,7 +340,15 @@ export function createSwarm(canvas, { intro = false, build = true, onLoaded = ()
     if (intro && !introDoneAt && loaded && introAtoms.every(a => a.state === 'done')) introDoneAt = now;
     rulers = !intro ? 0 : introDoneAt ? clamp(1 - (now - introDoneAt - 300) / 500, 0, 1) : clamp((now - start - 150) / 400, 0, 1);
 
+    if (loaded && !orbitPlayed && !pendingInView && !agents.some(a => a.job) && reelVisible()) { orbitPlayed = true; orbitUntil = now + 3200; }
+
     agents.forEach((a, i) => {
+      if (a.vis === 'in') a.vf = EASE_OUT(clamp((now - a.visT0) / 450, 0, 1));
+      else if (a.vis === 'leaving') {
+        a.vf = 1 - EASE_IN(clamp((now - a.visT0) / 650, 0, 1));
+        if (a.vf <= 0) { a.vis = 'gone'; a.tween = null; a.trail = []; }
+      }
+      if (a.vis === 'gone' && !a.job) { if (loaded) idle(a, i); return; }
       a.px = a.x; a.py = a.y;
       if (a.tween) {
         const tw = a.tween, p = clamp((now - tw.t0) / tw.dur, 0, 1), e = tw.ease(p), to = tw.to();

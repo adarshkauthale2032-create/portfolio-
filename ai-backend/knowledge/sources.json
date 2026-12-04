@@ -1,0 +1,11 @@
+{
+  "_comment": "Paths are relative to this file. Add or remove sources here, then run: python -m ingest",
+  "sources": [
+    { "type": "profile_json", "path": "../../src/data/profile.json" },
+    { "type": "projects_json", "path": "../../src/data/projects.json" },
+    { "type": "certificates_json", "path": "../../src/data/certificates.json" },
+    { "type": "markdown", "path": "docs/*.md", "category": "FAQ" },
+    { "type": "pdf", "path": "../../Asset/cv/*.pdf", "category": "Resume", "skip_if_contains": "Placeholder resume" },
+    { "type": "uploads", "path": "uploads/**/*", "category": "Document" }
+  ]
+}

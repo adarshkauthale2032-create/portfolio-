@@ -1,3 +1,15 @@
 node_modules/
 *.mp4
 .DS_Store
+.env
+.env.*
+!.env.example
+ai-backend/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Owner-uploaded knowledge documents stay out of git
+ai-backend/knowledge/uploads/*
+!ai-backend/knowledge/uploads/HOW-TO-UPLOAD.example
+.vercel
+.env*
