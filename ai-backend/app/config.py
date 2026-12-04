@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     supabase_url: str = ""
     supabase_service_role_key: str = ""
     supabase_timeout_seconds: float = 8.0
+    # Where dashboard uploads live: "local" (knowledge/uploads/ only) or "supabase" (also mirrored
+    # to a private Storage bucket; use on hosts whose disk is wiped on restart, e.g. Render free).
+    upload_storage: str = "local"
+    upload_bucket: str = "knowledge-uploads"
+    # Re-run (incremental) ingestion when the server starts: unchanged chunks are not re-embedded.
+    ingest_on_startup: bool = False
 
     # --- Which AI writes the answers: "ollama" (local model) or "gemini" (Google Gemini API) --
     llm_provider: str = "ollama"

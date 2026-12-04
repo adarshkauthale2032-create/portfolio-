@@ -9,6 +9,7 @@ from app.config import Settings
 from app.errors import AppError
 from app.core.admin_auth import AdminAuth
 from app.core.rate_limit import RateLimiter
+from app.db.storage import SupabaseStorage
 from app.db.supabase import SupabaseRepository
 from app.services.chat import ChatService
 from app.services.conversation import ConversationService
@@ -33,13 +34,16 @@ class Container:
     supabase_auth: SupabaseAuthClient | None = None
     track_limiter: RateLimiter | None = None
     gemini: GeminiClient | None = None
+    storage: SupabaseStorage | None = None
 
     def __post_init__(self) -> None:
         s = self.settings
         if self.admin_auth is None:
             self.admin_auth = AdminAuth(s.admin_session_secret, s.admin_emails, s.admin_session_ttl_seconds)
+        if self.storage is None and s.upload_storage == "supabase" and s.supabase_configured:
+            self.storage = SupabaseStorage(s.supabase_url, s.supabase_service_role_key, s.upload_bucket)
         if self.knowledge_admin is None:
-            self.knowledge_admin = KnowledgeAdmin(s, self.repository)
+            self.knowledge_admin = KnowledgeAdmin(s, self.repository, storage=self.storage)
         if self.supabase_auth is None and s.supabase_configured:
             self.supabase_auth = SupabaseAuthClient(s.supabase_url, s.supabase_service_role_key, s.supabase_timeout_seconds)
         if self.track_limiter is None:
@@ -53,6 +57,8 @@ class Container:
             await self.supabase_auth.aclose()
         if self.gemini:
             await self.gemini.aclose()
+        if self.storage:
+            await self.storage.aclose()
 
     async def model_status(self) -> dict:
         """Readiness of the configured chat and embedding models (no secrets, no hosts)."""

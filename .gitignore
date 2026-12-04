@@ -16,3 +16,5 @@ ai-backend/knowledge/uploads/*
 
 # Local secret notes (never commit)
 API.txt
+!.env.example
+!ai-backend/.env.example

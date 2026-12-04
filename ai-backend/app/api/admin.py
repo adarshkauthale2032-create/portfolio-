@@ -156,7 +156,7 @@ async def _overview(container: Container) -> dict:
     llm_ready = (await container.model_status())["embedding_model_ready"]
     st = container.knowledge_admin.status
     return {
-        "files": container.knowledge_admin.list_files(),
+        "files": await container.knowledge_admin.list_files(),
         "knowledge_base": kb,
         "embedding_model_ready": llm_ready,
         "ingest": {"state": st.state, "message": st.message, "started_at": st.started_at, "finished_at": st.finished_at},
@@ -183,7 +183,7 @@ async def upload(files: list[UploadFile] = File(...), paths: list[str] = Form(de
                 raise InvalidRequestError("too large", public_message=f"{rel.name} is larger than {container.settings.admin_max_file_mb} MB.")
             if not data:
                 raise InvalidRequestError("empty", public_message=f"{rel.name} is empty.")
-            saved.append(container.knowledge_admin.save(rel, data))
+            saved.append(await container.knowledge_admin.save(rel, data))
         except AppError as exc:
             rejected.append({"file": name, "reason": exc.public_message})
         finally:
@@ -194,7 +194,7 @@ async def upload(files: list[UploadFile] = File(...), paths: list[str] = Form(de
 
 @router.delete("/documents")
 async def delete(path: str, container: Container = Depends(require_admin)):
-    container.knowledge_admin.delete(path)
+    await container.knowledge_admin.delete(path)
     return {"deleted": path, "ingest_started": container.knowledge_admin.start_ingest()}
 
 
