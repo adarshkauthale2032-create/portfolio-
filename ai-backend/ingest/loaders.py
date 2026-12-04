@@ -107,7 +107,7 @@ def load_profile(path: Path, source: str, **_: Any) -> list[Document]:
     for label, key in (("LinkedIn", "linkedin"), ("Naukri", "naukri")):
         if c.get(key):
             lines.append(f"- {label}: {c[key]}")
-    lines += [f"- Based in: {c.get('basedIn')}", f"- Resume: downloadable from the Experience section ({c.get('resume')})", f"- {c.get('contactForm', '')}"]
+    lines += [f"- Based in: {c.get('basedIn')}", f"- Resume: downloadable from the Experience section ({c.get('resume')})"]
     contact = "\n".join(lines)
     docs.append(_doc("profile:contact", contact, source=source, source_type="profile", category="Contact", title="Contact information"))
     return docs
